@@ -1,0 +1,182 @@
+---
+title: 11/20/2026 - Lecture 36
+sidebar_label: 11/20/2026
+sidebar_position: 37
+---
+
+## Lecture Overview
+
+Last time:
+
+Today: 
+
+- Null hypothesis statistical testing
+-
+
+
+
+## Philosophy of Science
+
+
+Comparing hypothesis and data
+
+- Science: $\mathbb{P}(H\mid D)$
+
+- $p$-value: $\mathbb{P}(D\mid H)$
+
+- Fallacy of transposed conditional: $\mathbb{P}(H\mid D)\ne \mathbb{P}(D\mid H)    $
+
+20th century:
+
+- Add **Falsification**
+
+    Renaissance: verifiable hypothesis - data can be obtained to support the hypothesis.
+
+    20th century: falsifiable hypothesis - data can be obtained to refute the hypothesis.
+
+- $p$-value: use the contrapositive
+
+    - "If $A$, then $B$" is equivalent to "If not $B$, then not $A$"
+
+    $$
+    \text{If data, then hypothesis }\iff \text{If not hypothesis, then not data}
+    $$
+    $$
+    \mathbb{P}(H\mid D) \equiv \mathbb{P}(\bar{D}\mid \bar{H})
+    $$
+
+## Null Hypothesis Statistical Testing (NHST)
+
+They interpret $\bar{H}$ as a "null" hypothesis.
+
+$$
+\underbrace{\mathbb{P}(D\mid \bar{H})}_{\text{NHST}}= \mathbb{P}(\bar{D}\mid \bar{H})=1-\mathbb{P}(H\mid D)
+$$
+
+- Use the null hypothesis, $H_0$, as the central player and contrast it with an alternative hypothesis, $H_1$.
+
+- Translation
+
+<div className="nhst-hyp-table" style={{ width: 'fit-content', margin: '0.5rem auto' }}>
+
+| Hypothesis of interest | Null hypothesis $H_0$ | Alternative hypothesis $H_1$ |
+|:---:|:---:|:---:|
+| $\theta\ne \theta_0$ | $\theta=\theta_0$ | $\theta\ne \theta_0$ |
+| $\theta< \theta_0$ | $\theta=\theta_0$ | $\theta< \theta_0$ |
+| $\theta> \theta_0$ | $\theta=\theta_0$ | $\theta> \theta_0$ |
+| $\theta=\theta_0$ | $\theta=\theta_0$ | $\theta\ne \theta_0$ |
+
+</div>
+<style>{`
+.nhst-hyp-table tbody tr:last-child td {
+  border-top: 1px dashed var(--ifm-color-emphasis-400);
+}
+`}</style>
+
+:::danger Remark
+You are never allowed to ask this question about $\theta=\theta_0$ (the last row); you are only allowed to ask the three hypotheses above it.
+:::
+
+In this way, the hypothesis we actually test is $H_0$ or $\theta=\theta_0$, which is specific and precise.
+
+
+
+::::tip Error
+Errors are relative to the test hypothesis:
+
+$\alpha=\mathbb{P}[\text{reject }H_0\mid H_0\text{ is true}]$ is also a false positive for $H_0$
+
+:::danger Notice
+
+This is also a false positive for $H_1$, because $H_1$ is what we are really looking at.
+
+:::
+
+
+$\alpha$ is also called the **Significance** (of a test) or **Significance Level**
+
+$\beta=\mathbb{P}[\text{reject }H_0\mid H_0\text{ is true}]$ is also a false positive for $H_1$ or a false positive for $H_0$.
+
+
+$1-\beta$ is called the **Power** (of the test), which is the true positive rate for $H_1$.
+
+:::danger Terminology
+Errors are called:
+
+- **Type $I$ error** (false negative for $H_0$ or false positive for $H_1$)
+
+- **Type $II$ error** (false positive for $H_0$ or false negative for $H_1$)
+:::
+::::
+
+
+- Statisticians never "accept" the null hypothesis. They "failed to reject" it.
+
+
+::::warning
+Does the contrapositive always work?
+
+No. Because the hypothesis we use in practice are not always strictly falsifable
+
+:::warning Example
+
+If a person is a student at Stony Brook University, then they probably reside on Long Island.
+
+If $B$, then $B$
+
+"Not probabily reside"
+"Probability not reside"
+"Probability reside on not Long Island"
+, then a person is not a student at Stony Brook University.
+
+:::
+
+Sometime, NHT should not be used because the question we want to talk about is not strictly falsifiable.
+
+(questions actually asking)
+
+::::
+
+Insanity: 
+
+:::tip Contranym
+
+Contranyms are phrases that posses multiple, contradivtory definitions.
+
+They make negating things actually futile.
+
+:::
+
+data are consistent with hypothesis  $\ne$ hypothesis are consistent with data
+
+What is the purpose of $p$-value? They were trying to introduce **Objecctivity** in data analysis.
+
+:::warning
+
+Does an objective analysis guarantee an objective result? 
+
+No.
+
+:::
+
+Statistics is used to prove white supremacy at the first hand, like the eugenic stuff like that. (the original sin of statistics)
+
+Find more data and find better data to do things.
+
+::::tip Bias
+
+1. Confirmation bias: Rejecting data/results that counter expectations or only accepting those that confirm expectations.
+
+2. Selection bias or sample bias: The data are sampled from a different population than the one specified modeled. 
+
+3. Publication bias: A specific form of selection bias that considers the avaliability of information. Human cognition generally correlates either the presence or frequency or information with credibility of that information.
+
+4. Recall bias: Humans generally recall the past inperfectly. Data based on people's memories are likely flawed.
+
+    A study examines diest and cancer: women with and without breast cancer are asked about their dietary habit in the past. The results were statistically significant that past diets high in fact were linked to breast cancer.
+
+    But... all of these women had completed dietary surveys in the past, and their recall of past diets was substantially different from their actual past diets; there was no statistically significant relationship between actually past diet and breast cancer.
+
+5. Survivorship bias: Another specialization of selection bias where a sample is observed over time but is not constant. Members of the sample can "drop out" of the study. If not careful, changes in the sample "em dash" only "survivors" are present at the end "em dash" can bias the data.
+
+::::
