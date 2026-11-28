@@ -6,11 +6,11 @@ sidebar_position: 15
 
 ## Consequences of the Euclidean Algorithm
 
-Recall from last time about Bézout’s Identity (claude: give a link)
+Recall from last time about [Bézout’s Identity](docs/Notes/Stony-Brook/MAT250/11-12-2026.mdx#consequences-of-the-euclidean-algorithm)
 
 :::tip Bézout’s Identity
 
-For $a,b\in \mathbb{Z}$, where $a$ and $b$ not both zero, if $\operatorname{gcd}(a,b)=d$, then exists $m,n\in \mathbb{Z}$ such that:
+For $a,b\in \mathbb{Z}$, where $a$ and $b$ are not both zero, if $\operatorname{gcd}(a,b)=d$, then there exist $m,n\in \mathbb{Z}$ such that:
 
 $$
 am+bn=d
@@ -28,7 +28,7 @@ Two integers $a,b$, not both zero, are **Coprime** if $\operatorname{gcd}(a,b)=1
 
 :::danger Remark 
 
-If $a$ and $b$ coprime, then exist integer $m$, $n$ such that:
+If $a$ and $b$ are coprime, then there exist integers $m$, $n$ such that:
 
 $$
 am+bn=1
@@ -76,7 +76,7 @@ $$
  
 ::::tip Partition
 
-Let $X$ be non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq \mathcal{P}(x)$ such that:
+Let $X$ be a non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq \mathcal{P}(x)$ such that:
 
 1. every member of $\Pi$ is non-empty
     $$
@@ -86,7 +86,7 @@ Let $X$ be non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq \
     $$
     A_1, A_2\in \Pi\text{ and }A_1\ne A_2 \implies A_1\cap A_2=\emptyset
     $$
-3. the members of $\Pi$ covers $X$:
+3. the members of $\Pi$ cover $X$:
     $$
     \forall x\in X, \ \exists A\in \Pi\text{ such that }x\in A
     $$
@@ -146,7 +146,7 @@ $$
     $$
     \forall a,b,c \in X, \ a\sim b\text{ and }b\sim c\implies a\sim c
     $$
-4. An **Equivalence Relation** on $X$ is a relation that s reflexive, symmetric, and transitive
+4. An **Equivalence Relation** on $X$ is a relation that is reflexive, symmetric, and transitive
 
 :::danger Condition
 
@@ -154,7 +154,7 @@ $$
 
 ::::
 
-::::tip Congurence Modulo
+::::tip Congruence Modulo
 
 Fix a positive integer $m$; for $x,y\in \mathbb{Z}$, define
 
@@ -162,11 +162,11 @@ $$
 x\equiv y \pmod {m}\iff m\mid (x-y)
 $$
 
-and $x$ and $y$ are said to be **Congurent Modulo $m$**
+and $x$ and $y$ are said to be **Congruent Modulo $m$**
 
 :::info Proposition
 
-Congurence modulo $m$ is an equivalence relation on $\mathbb{Z}$
+Congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
@@ -183,7 +183,7 @@ Congurence modulo $m$ is an equivalence relation on $\mathbb{Z}$
 Let $\Pi$ be a partition on a non-empty set $X$, we define $\sim \Pi$ on $X$ as follows:
 
 $$
-a\sim \Pi b\iff a\text{ and }b \text{belongs to some member in } \Pi
+a\sim \Pi b\iff a\text{ and }b \text{ belong to some member in } \Pi
 $$
 
 :::
@@ -210,7 +210,7 @@ $$
 
 :::info Theorem
 
-Suppose $\sim $ is an equivalent relation on $X$, then
+Suppose $\sim $ is an equivalence relation on $X$, then
 
 $$
 [a]=[b] \text{ or } [a]\cap [b]=\emptyset
