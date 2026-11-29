@@ -1,0 +1,193 @@
+---
+title: 11/19/2026 - Lecture 15
+sidebar_label: 11/19/2026
+sidebar_position: 16
+---
+
+## Equivalence classes
+
+:::tip Equivalent Relation
+
+Let $X$ be a non-empty set, and define a relation $R\subseteq X\times X$. An **Equivalent Relation** means the relation $R$ is reflexice, symmetric, and transitive.
+
+1. 
+    $$
+    xRx, \ \forall x\in X
+    $$
+2.  
+    $$
+    xRy\implies yRx,\ \forall x,y\in X
+    $$
+
+3. 
+    $$
+    xRy\text{ and } yRz\implies xRz,\ \forall x,y,z\in X
+    $$
+
+:::
+
+::::tip Equivalent Class
+
+Let $\sim$ be a equivalent relation on a non-empty set $X$ ($\sim \subseteq X\times X$). For $a\in X$ the **Equivalent Class** of $a$ is defined as
+
+$$
+[a]=\{x\in X\mid x\sim a\}  
+$$
+
+The set of all equivalent classes, also known as **Quotient Set** is denoted by
+
+$$
+X\setminus{ \sim }=\{[a]\mid a\in X\}\subseteq \mathcal{P}(X)
+$$
+
+:::warning Example
+
+For $x\in  \mathbb{Z}^{+}$:
+
+$$
+a\equiv b \pmod{m} \iff m\mid (a-b)
+$$
+
+For $m=2$, we can construct several equivalent classes:
+
+- class of 0:
+
+    $$
+    \begin{align*}
+        [0]_2&=\{n\in \mathbb{Z}:n\equiv 0 \pmod(2) \}\\
+        \implies [0]_2&=\{n\in \mathbb{Z}: 2\mid n \}\\
+        &=\{n\in \mathbb{Z}\mid n=2q\text{ for some } q\in \mathbb{{Z}} \}\\
+        &=\{2q:q\in \mathbb{Z} \}\\
+        &=\{0,2,-2,4,-4,\dots\}
+    \end{align*}
+    $$
+
+- Class of 1:
+
+    $$
+    \begin{align*}
+        [1]_2&=\{n\in \mathbb{Z}:n\equiv 0 \pmod(2) \}\\
+        \implies [0]_2&=\{n\in \mathbb{Z}: 2\mid n \}\\
+        &=\{n\in \mathbb{Z}\mid n=2q+1\text{ for some } q\in \mathbb{{Z}} \}\\
+        &=\{2q+1:q\in \mathbb{Z} \}\\
+        &=\{1,-1,3,-3,\dots\}
+    \end{align*}
+    $$
+
+- Class of 2:
+
+    $$
+    \begin{align*}
+        [2]_2&=\{n\in \mathbb{Z}:n\equiv 0 \pmod(2) \}\\
+        \implies [0]_2&=\{n\in \mathbb{Z}: 2\mid n \}\\
+        &=\{n\in \mathbb{Z}\mid n=2q+2\text{ for some } q\in \mathbb{{Z}} \}\\
+        &=\{2q+2:q\in \mathbb{Z} \}\\
+        &=\{0,2,-2,4,-4\dots\}
+    \end{align*}
+    $$
+
+And we have:
+
+$$
+[0]_2=[2]_2=\dots, \qquad [1]_2=[3]_2=\dots 
+$$
+
+:::
+
+::::
+
+:::info Theorem
+
+For an equivalent relation $\sim$ on $X$, either
+
+$$
+[a]=[b]\text{ or } [a]\cap [b]=\emptyset
+$$
+
+More specifically:
+
+$$
+1. [a]=[b]\iff a\sim b, \qquad 2. [a]\cap [b]=\emptyset \iff a\nsim b
+$$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+- $\implies $ direction
+
+<hr/>
+
+- $$
+
+</details>
+
+
+:::
+
+:::info Corollary
+
+$X\setminus{\sim } $ is a partition on $X$
+
+$$
+X\setminus{\sim }\subseteq \mathcal{P}(X)
+$$
+:::
+
+
+## Relation between equivalence relation and partition
+
+:::info Recall
+
+If $x$ is a partition on $X$, then we define an equivalence relation using $\Pi$
+
+$$
+a\sim_{\Pi} b \iff a\text{ and }b \text{ belongs to some member of }X
+$$
+
+
+<hr/>
+
+$$
+\Pi=X\setminus_{\sim \Pi}\subseteq \mathcal{P}(X)
+$$
+
+:::
+
+:::info Theorem
+
+Let $f:X\rightarrow Y$ be a surjection. $x_1\sim x_2 \iff f(x_1)=f(x_2) $ is an equivalencce relation.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+:::
+
+
+## Arithmetic with congruences
+
+::::tip Arithmetic with congruences
+
+If $a_1,a_2,b_1,b_2\in \mathbb{Z}$. If $a_1\equiv a_2 \pmod{m}$ and $b_1\equiv b_2 \pmod{m}$, then:
+
+$$
+\begin{align*}
+    a_1+a_2&\equiv b_1+b_2 \pmod{m}\\
+    -a_1&\equiv -b_1 \pmod{m}\\
+    a_1\cdot a_2 &\equiv b_1\cdot b_2 \pmod{m}
+\end{align*}
+$$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+:::warning Example
+
+
+
+:::
+
+::::
