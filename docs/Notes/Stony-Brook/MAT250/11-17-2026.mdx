@@ -6,11 +6,11 @@ sidebar_position: 15
 
 ## Consequences of the Euclidean Algorithm
 
-Recall from last time about [Bézout’s Identity](docs/Notes/Stony-Brook/MAT250/11-12-2026.mdx#consequences-of-the-euclidean-algorithm)
+Recall [Bézout’s Identity](./11-12-2026.mdx#consequences-of-the-euclidean-algorithm) from last time:
 
 :::tip Bézout’s Identity
 
-For $a,b\in \mathbb{Z}$, where $a$ and $b$ are not both zero, if $\operatorname{gcd}(a,b)=d$, then there exist $m,n\in \mathbb{Z}$ such that:
+For $a,b\in \mathbb{Z}$, where $a$ and $b$ are not both zero, if $\gcd(a,b)=d$, then there exist $m,n\in \mathbb{Z}$ such that:
 
 $$
 am+bn=d
@@ -18,15 +18,15 @@ $$
 
 :::
 
-If $\operatorname{gcd}(a,b)=d$ is proposition $P$ and $\exists\ m,n \in \mathbb{Z}: am+bn=d$ is $Q$, then Bézout’s Identity gives $P \implies Q$.
+If "$\gcd(a,b)=d$" is proposition $P$ and "$\exists\ m,n \in \mathbb{Z}: am+bn=d$" is proposition $Q$, then Bézout’s Identity gives $P \implies Q$.
 
-However, its converse $Q\implies P$ is generally not true, and it is only true for $d=1$
+However, its converse $Q\implies P$ is generally not true; it is only true for $d=1$.
 
 ::::tip Coprime
 
-Two integers $a,b$, not both zero, are **Coprime** if $\operatorname{gcd}(a,b)=1$
+Two integers $a,b$, not both zero, are **Coprime** if $\gcd(a,b)=1$.
 
-:::danger Remark 
+:::danger Remark
 
 If $a$ and $b$ are coprime, then there exist integers $m$, $n$ such that:
 
@@ -42,29 +42,72 @@ $$
 
 ::::info Theorem
 
-Two integers $a$ and $b$ are coprime if and only if there exist integers $m,n$ such that $am+bn=1$
+Two integers $a$ and $b$ are coprime if and only if there exist integers $m,n$ such that $am+bn=1$.
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
-- $\implies $ direction:
+- $\implies$ direction:
     
-    Shown in the previous remark. 
+    Shown in the previous remark as a direct consequence of [Bézout’s Identity](./11-12-2026.mdx#consequences-of-the-euclidean-algorithm).
 
-- $$ direction
+- $\impliedby$ direction:
+
+    Let's start with any common divisor $c$ of $a$ and $b$, so $c\mid a$ and $c\mid b$; then
+
+    $$
+    a=q_1c,\qquad b=q_2c
+    $$
+    for some $q_1,q_2\in \mathbb{Z}$.
+
+    $$
+    \begin{align*}
+    am+bn&=1\\
+    q_1cm+q_2cn&=1\\
+    c(q_1m+q_2n)&=1\\
+    \implies c&=\pm 1\\
+    \implies \gcd(a,b)&=1
+    \end{align*}
+    $$
+
+    Therefore, $a$ and $b$ are coprime. $\blacksquare$
 
 </details>
 
 ::::
 
 
-:::tip Theorem 
+:::info Theorem
 
-If there are three positive integers $a,b,c\in \mathbb{Z}^{+}$ and $\operatorname{gcd}(a,b)=1$, then
+Let $a,b,c\in \mathbb{Z}^{+}$ be positive integers with $\gcd(a,b)=1$. Then
 
 $$
 a\mid bc\implies a\mid c
 $$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+$a\mid bc\implies aq=bc$ for some $q\in \mathbb{Z}$, and since $\gcd(a,b)=1$, by [Bézout’s Identity](./11-12-2026.mdx#consequences-of-the-euclidean-algorithm) there exist $m,n\in \mathbb{Z}$ such that $am+bn=1$.
+
+$$
+\begin{align*}
+    c&=c\cdot 1\\
+    &=c\cdot \gcd(a,b)\\
+    &=c(am+bn)\\
+    &=acm+bcn\\
+    &=acm+aqn\\
+    &=a(cm+qn)
+\end{align*}
+$$
+
+Since $cm+qn\in \mathbb{Z}$, therefore:
+
+$$
+a\mid c \tag*{$\blacksquare$}
+$$
+
+</details>
 
 :::
 
@@ -73,16 +116,16 @@ $$
 
 
 ### Partition
- 
+
 ::::tip Partition
 
-Let $X$ be a non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq \mathcal{P}(x)$ such that:
+Let $X$ be a non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq \mathcal{P}(X)$ such that:
 
-1. every member of $\Pi$ is non-empty
+1. every member of $\Pi$ is non-empty:
     $$
     A\in \Pi\implies A\ne \emptyset
     $$
-2. distinct elements of $\Pi$ are disjoint
+2. distinct members of $\Pi$ are disjoint:
     $$
     A_1, A_2\in \Pi\text{ and }A_1\ne A_2 \implies A_1\cap A_2=\emptyset
     $$
@@ -103,10 +146,10 @@ Let $X$ be a non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq
 
 ::::tip Relation
 
-A **Relation** $R$ on a nonempty set $X$ is a subset of $X\times X=X^{2}$
+A **Relation** $R$ on a non-empty set $X$ is a subset of $X\times X=X^{2}$:
 
 $$
-R\coloneqq \{(x,y): x,y\in X \}
+R\subseteq X\times X=\{(x,y): x,y\in X \}
 $$
 
 :::note Notation
@@ -114,8 +157,7 @@ $$
 $$
 \begin{align*}
     &(x,y)\in R\iff xRy\ \iff x \sim y\\
-    &(x,y)\notin R\iff x
-    \not{R}y\ \iff x \nsim y
+    &(x,y)\notin R\iff x\not{R}\,y\ \iff x \nsim y
 \end{align*}
 $$
 
@@ -137,7 +179,7 @@ $$
     \forall a\in X,\ a\sim a
     $$
 
-2. A relation $\sim $ on $X$ is **Symmetric**  if 
+2. A relation $\sim$ on $X$ is **Symmetric** if
     $$
     \forall a,b \in X,\ a\sim b\implies b\sim a
     $$
@@ -146,7 +188,7 @@ $$
     $$
     \forall a,b,c \in X, \ a\sim b\text{ and }b\sim c\implies a\sim c
     $$
-4. An **Equivalence Relation** on $X$ is a relation that is reflexive, symmetric, and transitive
+4. An **Equivalence Relation** on $X$ is a relation that is reflexive, symmetric, and transitive.
 
 :::danger Condition
 
@@ -162,11 +204,11 @@ $$
 x\equiv y \pmod {m}\iff m\mid (x-y)
 $$
 
-and $x$ and $y$ are said to be **Congruent Modulo $m$**
+In this case, $x$ and $y$ are said to be **Congruent Modulo $m$**.
 
 :::info Proposition
 
-Congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$
+Congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$.
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
@@ -180,37 +222,37 @@ Congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$
 
 :::tip
 
-Let $\Pi$ be a partition on a non-empty set $X$, we define $\sim \Pi$ on $X$ as follows:
+Let $\Pi$ be a partition of a non-empty set $X$. We define the relation $\sim_{\Pi}$ on $X$ as follows:
 
 $$
-a\sim \Pi b\iff a\text{ and }b \text{ belong to some member in } \Pi
+a\sim_{\Pi} b\iff a\text{ and }b \text{ belong to the same member of } \Pi
 $$
 
 :::
 
 :::tip Equivalence Class
 
-Let $\sim $ be an equivalence relation on a non-empty set $X$. For $a\in X$, the **Equivalence Class** of $a$ is:
+Let $\sim$ be an equivalence relation on a non-empty set $X$. For $a\in X$, the **Equivalence Class** of $a$ is:
 
 $$
-[a]=\{x\in X\mid x\sim a \} \subseteq X,\quad [a] \in \mathcal{P}(x)
+[a]=\{x\in X\mid x\sim a \} \subseteq X,\quad [a] \in \mathcal{P}(X)
 $$
 
 :::
 
 :::tip Quotient Set
 
-The set of all equivalence classes, also known as **Quotient Set**, is denoted by:
+The set of all equivalence classes, also known as the **Quotient Set**, is denoted by:
 
 $$
-X/ \sim =\{[a]\mid a\in X \}\subseteq \mathcal{P}(x)
+X/{\sim} =\{[a]\mid a\in X \}\subseteq \mathcal{P}(X)
 $$
 
 :::
 
 :::info Theorem
 
-Suppose $\sim $ is an equivalence relation on $X$, then
+Suppose $\sim$ is an equivalence relation on $X$. Then, for all $a,b\in X$:
 
 $$
 [a]=[b] \text{ or } [a]\cap [b]=\emptyset
