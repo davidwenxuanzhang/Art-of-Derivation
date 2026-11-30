@@ -1,0 +1,61 @@
+---
+title: 11/24/2026 - Lecture 16
+sidebar_label: 11/24/2026
+sidebar_position: 17
+---
+
+## Cancelation Law
+
+::::tip Cancelation Law
+
+Suupose $a\in \mathbb{Z}^{+}$ which divides $m$, then:
+
+$$
+ab_1\equiv ab_2 \pmod{m}\iff b_1\equiv b_2\pmod{\frac{m}{a}}
+$$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+:::info Coprime Scenario
+
+Suppose $a\in \mathbb{Z}$ and $\operatorname{gcd}(a,m)=1$, then
+
+$$
+ab_1\equiv ab_2 \pmod{m}\iff b_1\equiv b_2\pmod{m}
+$$
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+:::
+
+::::
+
+## Linear Congurence Equation
+
+:::warning Linear Congurence Equation
+
+Linear congurence equation asks shows that given $x\in \mathbb{Z}^{+}$,  $a,b\in \mathbb{Z}$, how can we find $x\in \mathbb{Z}$ such that $ax\equiv b \pmod{m}$?
+
+
+:::
+
+:::info Proposition
+
+Given $m\in \mathbb{Z}^{+}$, $a,b\in \mathbb{Z}$. If there exists a common divisor of $a$ and $m$ which does not divides $b$, then $ax\equiv b \pmod{m}$ has no solution.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+:::
+
+:::info Corollary
+
+The necessary condition for the existence of solution of the equation $ax\equiv b \pmod{m} $ is that $\operatorname{gcd}(a,m)\mid b$
+
+:::
