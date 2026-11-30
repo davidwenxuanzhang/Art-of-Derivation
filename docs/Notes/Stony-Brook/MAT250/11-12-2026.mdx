@@ -8,7 +8,7 @@ sidebar_position: 14
 
 ::::tip Division Theorem
 
-Given $a,b\in \mathbb{Z}$; if $b>0$, then exists unique $q$ and $r$ such that:
+Given $a,b\in \mathbb{Z}$, if $b>0$, then there exist unique integers $q$ and $r$ such that:
 
 $$
 a=bq+r, \qquad 0\le r <b
@@ -16,14 +16,14 @@ $$
 
 :::danger Quotient and Remainder
 
-The integer $q$ is called the **Quotient**, and the integer $r$ is called the **Remainder**
+The integer $q$ is called the **quotient**, and the integer $r$ is called the **remainder**.
 
 :::
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
-We will do this <span className="math-keyword">Derivation</span> step by step: we prove the existence of $q$ and $r$ first, and then prove the uniqueness of them.
+We will do this derivation step by step: first we prove the existence of $q$ and $r$, and then their uniqueness.
 
 - Existence of $q$ and $r$
 
@@ -35,16 +35,16 @@ We will do this <span className="math-keyword">Derivation</span> step by step: w
         A=\{k\in \mathbb{Z}:k\ge 0 \text{ and }bk\le a \}
         $$
 
-        First, $A$ is non-empty, as 
+        First, $A$ is non-empty, as
         $$
-        a \in A\qquad b\cdot 0=0\subseteq a
+        0 \in A\qquad \text{since}\qquad b\cdot 0=0\le a
         $$
 
-        If $m$ is anything from $a$ ($m\in A$), then
+        If $m$ is any element of $A$, then
         $$
         0\le m \text{ and }bm\le a\underbrace{\implies}_{b\ge 1} m\le mb\le a\implies m\le a
         $$
-        Thus, $A$ is a finite set, and therefore a maximum element: $\operatorname{max}A=q$ exists. Moreover, let
+        Thus, $A$ is a finite set, and therefore it has a maximum element $q=\max A$. Moreover, let
 
         $$
         r=a-bq
@@ -56,20 +56,20 @@ We will do this <span className="math-keyword">Derivation</span> step by step: w
         bq\le a \implies r=a-bq \ge 0
         $$
 
-        Now, set up a contradiction (claude: add a link to contradiction): if $r\ge b$, then
+        Now, we argue by [contradiction](./9-17-2026.mdx#proof-by-contradiction): if $r\ge b$, then
 
         $$
-        r=a-bq\ge b \ge b \implies a\ge b+bq= (1+q)b\implies q+1\in A
+        r=a-bq\ge b \implies a\ge b+bq= (1+q)b\implies q+1\in A
         $$
 
-        This contradict with the fact that $q=\operatorname{max}A$, so $r\ge b$ is false, and thus $r<b$. Consequently:
+        This contradicts the fact that $q=\max A$, so $r\ge b$ is false, and thus $r<b$. Consequently:
 
         $$
         a=bq+r,\qquad 0\le r<b
         $$
     - Case 2: $a<0$
 
-        When $a<0$, then $-a>0$, and by case 1 we know there exist integer $q_1$ and $r_1$ such that:
+        When $a<0$, then $-a>0$, and by Case 1 we know there exist integers $q_1$ and $r_1$ such that:
 
         $$
         -a=bq_1+r_1, \qquad 0\le r_1 <b
@@ -82,13 +82,13 @@ We will do this <span className="math-keyword">Derivation</span> step by step: w
         \end{align*}
         $$
         $$
-        q=-q_1=1,\qquad r=b-r_1
+        q=-q_1-1,\qquad r=b-r_1
         $$
         $$
         \begin{align*}
             -b&<-r_1\le 0\\
             -b+b&<-r_1+b \le b \\
-            0&<-r_1+b\le b\\
+            0&<-r_1+b\le b
         \end{align*}
         $$
 
@@ -109,47 +109,50 @@ We will do this <span className="math-keyword">Derivation</span> step by step: w
                 0&<b-r_1<b
             \end{align*}
             $$
-    Thus, in both cases, there exist integer $q$ and $r$ satisfying
+    Thus, in both cases, there exist integers $q$ and $r$ satisfying
 
     $$
     a=bq+r,\qquad 0\le r<b
     $$
 
-    So the existence proved.
+    So existence is proved.
 
 <hr/>
 
 - Uniqueness of $q$ and $r$
 
-    Assume there are integers $q_1$, $r_1$, $q_2$, $r_1$ such that 
+    Assume there are integers $q_1$, $r_1$, $q_2$, $r_2$ such that
 
     $$
     \begin{align*}
-    a+bq_1+r_1,\qquad 0\le r_1<b\\
-    a+bq_2+r_2,\qquad 0\le r_2<b
+    a=bq_1+r_1,\qquad 0\le r_1<b\\
+    a=bq_2+r_2,\qquad 0\le r_2<b
     \end{align*}
     $$
+
+    Without loss of generality, assume $q_1\ge q_2$:
+
     $$
     \begin{align*}
-    \text{assume }q_1\ge  q_2&\implies bq_1\ge bq_2\\
+    q_1\ge  q_2&\implies bq_1\ge bq_2\\
     &\implies -bq_1\le -bq_2\\
     &\implies a-bq_1\le a-bq_2\\
-    &\implies r_q\le r_2\\
+    &\implies r_1\le r_2\\
     &\implies 0\le r_2-r_1<b\\
-    &\implies 0\le (a-bq_1)-(a-bq_2)<b\\
-    &\implies 0\le -bq_1+bq_2<b\\
-    &\implies 0\le b(q_2-q_1)<b\\
-    &\implies 0\le q_2-q_1<1\\
-    &\implies q_2-q_1=0\\
+    &\implies 0\le (a-bq_2)-(a-bq_1)<b\\
+    &\implies 0\le bq_1-bq_2<b\\
+    &\implies 0\le b(q_1-q_2)<b\\
+    &\implies 0\le q_1-q_2<1\\
+    &\implies q_1-q_2=0\\
     &\implies q_2=q_1
     \end{align*}
     $$
-    Without lost of generality,
+    Hence,
     $$
     r_1=a-bq_1=a-bq_2=r_2
     $$
 
-Therefore, both the quotient and the remainder are unique, and with the existence of quotient and the remainder, the prove for division theorem is done. (claude: add a black square)
+Therefore, both the quotient and the remainder are unique, and together with their existence, the proof of the division theorem is complete. $\blacksquare$
 
 </details>
 
@@ -162,30 +165,96 @@ Therefore, both the quotient and the remainder are unique, and with the existenc
 
 ::::tip Greatest Common Divisor
 
-Let $a$ and $b$ be two integers, at elast one of which is non-zero. The **Greatest Common Divisor** of $a$ and $b$ is the unique positive integer $d$ such that:
+Let $a$ and $b$ be two integers, at least one of which is non-zero. The **Greatest Common Divisor** of $a$ and $b$ is the unique positive integer $d$ such that:
 1. $d$ is a common divisor of $a$ and $b$:
 
 $$
 d\mid a,\qquad d\mid b
 $$
 
-2. If $c\mid a$ and $c\mid d$, then $c\le d$
+2. If $c\mid a$ and $c\mid b$, then $c\le d$.
 
 
 :::note Notation
 
 The Greatest Common Divisor of $a$ and $b$ is denoted by:
 $$
-(a,b)=\operatorname{gcd}(a,b)
+(a,b)=\gcd(a,b)
 $$
 :::
+
 :::info Lemma
 
-For non-zero integer $a$ and $b$, if $b>0$ and $a=bq+r$ where $q,r\in \mathbb{Z}$, then:
+For non-zero integers $a$ and $b$, if $b>0$ and $a=bq+r$ where $q,r\in \mathbb{Z}$, then:
 
 $$
-\operatorname{gcd}(a,b)=\operatorname{gcd}(b,r)
+\gcd(a,b)=\gcd(b,r)
 $$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+Recall from the [definition of GCD](./10-26-2026.mdx#the-greatest-common-divisor) in Lecture 10 that the GCD is the maximum of the intersection of the sets of divisors $D(a)\cap D(b)$, so we want to prove
+
+$$
+D(a)\cap D(b)= D(b)\cap D(r)
+$$
+
+We will use double inclusion here.
+
+- $\subseteq$ direction:
+
+    Take an element $c\in D(a)\cap D(b)$, so $c\mid a$ and $c\mid b$:
+    $$
+    a=q_1c\qquad b=q_2c
+    $$
+    for some integers $q_1$ and $q_2$.
+    $$
+    \begin{align*}
+        r&=a-bq\\
+        &=q_1c-q_2cq\\
+        &=c(q_1-q_2q)
+    \end{align*}
+    $$
+    Therefore, $c\mid r$; with the fact that $c\mid b$, we get
+    $$
+    c\in D(b)\cap D(r)
+    $$
+    $$
+    c\in  D(a)\cap D(b)\implies c\in D(b)\cap D(r)\iff D(a)\cap D(b)\subseteq D(b)\cap D(r)
+    $$
+- $\supseteq$ direction:
+
+    Let $c^{\prime}\in D(b)\cap D(r)$, then $b=c^{\prime}q_1^{\prime}$ and $r=c^{\prime}q_2^{\prime}$
+
+    $$
+    \begin{align*}
+        a&=bq+r\\
+        &=c^{\prime}q_1^{\prime}q+c^{\prime}q_2^{\prime}\\
+        &=c^{\prime}(q_1^{\prime}q+q_2^{\prime})
+    \end{align*}
+    $$
+    Therefore, $c^{\prime}\mid a$; with the fact that $c^{\prime}\mid b$, we get
+    $$
+    c^{\prime}\in D(a)\cap D(b)
+    $$
+    $$
+    c^{\prime}\in  D(b)\cap D(r)\implies c^{\prime}\in D(a)\cap D(b)\iff D(b)\cap D(r)\subseteq D(a)\cap D(b)
+    $$
+
+Combining these two, we get:
+
+$$
+D(a)\cap D(b)= D(b)\cap D(r)
+$$
+
+As the sets are equal, their maximums, which are the GCDs, must also be equal, and therefore:
+
+$$
+\gcd(a,b)=\gcd(b,r)
+$$
+
+</details>
 
 :::
 
@@ -195,35 +264,87 @@ $$
 
 :::tip The Euclidean Algorithm
 
-Suppose $a$ annd $b$ are positive integers; set $a_0=a$ and $a_1=b$
+Suppose $a$ and $b$ are positive integers; set $a_0=a$ and $a_1=b$.
 
-We define the Euclidean Algorithm recursive ly as below:
+We define the Euclidean Algorithm recursively as below:
 
-- Step $k$: for $k\ge 1$, suppose that $a_0,\dots, a_{k-1},a_k$ has been defined, then using the [devision theorem](#division-theorem):
+- Step $k$: for $k\ge 1$, suppose that $a_0,\dots, a_{k-1},a_k$ have been defined; then, using the [Division Theorem](#division-theorem):
 
-$$
-a_k-1=a_kq_k+r_k,\qquad 0\le r_k< a_k
-$$
+    $$
+    a_{k-1}=a_kq_k+r_k,\qquad 0\le r_k< a_k
+    $$
 
     If $r_k=0$, then stop.
 
-    Otherwise, put $a_{k+1}=r_k$ and continue with the step $k+1$.
+    Otherwise, put $a_{k+1}=r_k$ and continue with step $k+1$.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+This can be proved by repeatedly applying the previous lemma.
+
+</details>
 
 :::
 
 ## Consequences of the Euclidean Algorithm
 
-:::tip Bézout’s Identity
+:::info Bézout’s Identity
 
-Let $a$ and $b$ be integers. Set $a_0=a$ and at least one of which is non-zero. Then, exists integer $m$ and $n$ sch that 
+Let $a$ and $b$ be integers, at least one of which is non-zero. Then, there exist integers $m$ and $n$ such that
 
 $$
-\operatorname{gcd}(a,b)=am+bn
+\gcd(a,b)=am+bn
 $$
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
+By the Euclidean Algorithm, let
+
+$$
+a_0=a, \qquad a_1=b
+$$
+
+and we define:
+
+$$
+a_{k-1}=a_kq_k+a_{k+1}
+$$
+
+where $q_k\in \mathbb{Z}$ and $0\le a_{k+1}<a_k$. We will prove by [strong induction](./9-22-2026.mdx#strong-induction) that every $a_k$ is an integral linear combination of $a$ and $b$.
+
+- Base Case: $a_0=a$ and $a_1=b$ are integral linear combinations of $a$ and $b$:
+
+    $$
+    a_0=a\cdot 1 + b\cdot 0,\qquad a_1=a\cdot 0 + b\cdot 1
+    $$
+
+- Inductive Step: Assume that $a_0,\dots, a_k$ are integral linear combinations of $a$ and $b$ for some $k\ge 1$; in particular, there exist integers $m_1,n_1,m_2,n_2$ such that:
+    $$
+    a_{k-1}=m_1a+n_1b
+    $$
+    $$
+    a_k=m_2a+n_2b
+    $$
+    Our goal is to show that $a_{k+1}$ is also an integral linear combination of $a$ and $b$.
+
+    By the Euclidean Algorithm:
+
+    $$
+    \begin{align*}
+        a_{k-1}&=a_kq_k+a_{k+1}\\
+    \implies a_{k+1}&=a_{k-1}-a_kq_k\\
+    &=m_1a+n_1b-(m_2a+n_2b)q_k\\
+    &=(m_1-m_2q_k)a+(n_1-n_2q_k)b
+    \end{align*}
+    $$
+
+    Since $m_1,n_1,m_2,n_2,q_k\in \mathbb{Z}$, the statement holds for $k+1$.
+
+Therefore, by strong induction, every $a_k$ is an integral linear combination of $a$ and $b$. In particular, the last nonzero $a_k$, which is $\gcd(a,b)$ by the previous lemma, is too, so $\gcd(a,b)=am+bn$ for some $m,n\in\mathbb{Z}$. $\blacksquare$
+
 </details>
 
 :::
+
