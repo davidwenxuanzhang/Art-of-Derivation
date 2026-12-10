@@ -213,6 +213,49 @@ If we reparametrice the curve, the flow integral does not change.
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
+Suppose we have two parametrizations in a vector field $u$:
+
+$$
+\gamma: [a,b]\rightarrow \mathbb{R}^{n},\qquad \gamma(a)=A,\quad \gamma(b)=B
+$$
+
+$$
+\gamma_1: [a_1,b_1]\rightarrow \mathbb{R}^{n},\qquad \gamma(a_1)=A,\quad \gamma(b_1)=B
+$$
+
+Two parametrization from $A$ to $B$ should be same, therefore we can have:
+
+$$
+\gamma_1(s)=\gamma\left(\psi(s) \right)
+$$
+
+where $t=\psi(s)$
+
+Now the flow with respect to $\gamma$ is:
+
+$$
+\int_{a}^{b}u\left(\gamma(t) \right)\cdot \gamma^{\prime}(t)\ \mathrm{d}t
+$$
+
+Substitute with $t=\psi(s)\implies \frac{\mathrm{d}t}{\mathrm{d}s}= \frac{\mathrm{d}}{\mathrm{d}s}\psi(s)\implies \mathrm{d}t=\psi^{\prime}(s)\mathrm{d}s $:
+
+$$
+\int_{a}^{b}u\left(\gamma(t) \right)\cdot \gamma^{\prime}(\psi (s))\cdot \psi^{\prime}(s)\ \mathrm{d}s
+$$
+
+By chain rule:
+
+$$
+\implies \int_{a}^{b} u\left(\gamma(t) \right)\cdot \gamma_1^{\prime}(s)\ \mathrm{d}s
+$$
+
+$\implies $ the flow integral is designed to not depend on parametrization.
+
+$\implies$ we can write:
+
+$$
+\int_{C}u\cdot \mathrm{d}\mathbf{v}
+$$
 
 
 </details>
