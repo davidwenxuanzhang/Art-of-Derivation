@@ -3,3 +3,243 @@ title: 10/29/2026 - Lecture 18
 sidebar_label: 10/29/2026
 sidebar_position: 18
 ---
+
+Last time we were studying when a vector field like $\mathbf{F}$ or $\mathbf{u}$ admits a potential, that is, $\mathbf{F}=\nabla {g}$ for some function $g$
+
+:::info Theorem
+
+$\mathbf{F}$ admits a potential if and only if $\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r} =0$ for any closed curve in the domain of $\mathbf{F}$.
+
+:::
+
+:::info Proposition
+
+If $\mathbf{F}=(F_1,F_2)$ admits a potential, then $\partial_{y}F_1=\partial_{x}F_2$
+
+:::
+
+::::warning Example
+1. 
+    Given
+
+    $$
+    \mathbf{F}(x,y)=\frac{1}{x^2+y^2}(-y,x)
+    $$
+
+    Does $\mathbf{F}$ admit a potential?
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 200 200" width="100%" style={{ maxWidth: '260px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Coordinate axes with a circle C centered at the origin, and vectors on the circle tangent to it, pointing counterclockwise">
+<g strokeOpacity="0.45" strokeWidth="1.2"><line x1="12" y1="100" x2="188" y2="100"/><polyline points="182,96 188,100 182,104"/><line x1="100" y1="188" x2="100" y2="12"/><polyline points="96,18 100,12 104,18"/></g>
+<circle cx="100" cy="100" r="55"/>
+<g stroke="#3b82f6" strokeWidth="2">
+<g transform="rotate(-0 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-45 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-90 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-135 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-180 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-225 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-270 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+<g transform="rotate(-315 100 100)"><line x1="155" y1="100" x2="155" y2="72"/><polyline points="151,78 155,72 159,78"/><circle cx="155" cy="100" r="2.5" fill="#3b82f6"/></g>
+</g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="190" y="113">x</text><text x="108" y="16">y</text><text x="66" y="136">C</text></g>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+    }}
+  >
+
+According to the graph, if I draw a circle around the origin, it is clear that
+
+$$
+\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}>0
+$$
+
+because the vector field is tangent to the circle. By the theorem above, $\mathbf{F}$ does not admit a potential.
+
+  </div>
+</div>
+
+<hr/>
+
+To prove this more rigorously, take the parametrization of the unit circle (a closed curve):
+
+$$
+\gamma(t)=\big(\cos{(t),\sin{(t)}} \big)
+\text{ for } t\in [0,2\pi]
+$$
+
+$$
+\begin{align*}
+    \int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}&=\int_{0}^{2\pi}\mathbf{F}\big(\gamma(t) \big)\cdot \gamma^{\prime}(t) \ \mathrm{d}t\\
+    &=\int_{0}^{2\pi}\frac{1}{\cos^{2}(t)+\sin^{2}(t)}\big(-\sin{(t)},\cos{(t)} \big)\cdot \big(-\sin{(t)},\cos{(t)} \big)\  \mathrm{d}t\\
+    &=\int_{0}^{2\pi}1\ \mathrm{d}t\\
+    &=2\pi \ne 0 \tag*{$\blacksquare$}
+\end{align*}
+$$
+
+</details>
+
+:::danger Remark
+
+More generally, if we can find a closed curve which is always tangent (with the same direction) to $\mathbf{F}$, then $\mathbf{F}$ will not admit a potential.
+:::
+
+<hr/>
+
+2. 
+    Does the vector field 
+
+    $$
+    \mathbf{F}(x,y)=\frac{1}{4x^2+y^2}(-y,2x)
+    $$
+
+    admit a potential? 
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+Again, no potential! 
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 200 200" width="100%" style={{ maxWidth: '260px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Coordinate axes with an ellipse C centered at the origin, taller than it is wide, and vectors on the ellipse tangent to it, pointing counterclockwise">
+<g strokeOpacity="0.45" strokeWidth="1.2"><line x1="12" y1="100" x2="188" y2="100"/><polyline points="182,96 188,100 182,104"/><line x1="100" y1="188" x2="100" y2="12"/><polyline points="96,18 100,12 104,18"/></g>
+<ellipse cx="100" cy="100" rx="48" ry="67.9"/>
+<g stroke="#3b82f6" strokeWidth="2">
+<line x1="148" y1="100" x2="148" y2="79"/><polyline points="144,85 148,79 152,85"/><circle cx="148" cy="100" r="2.5" fill="#3b82f6"/>
+<line x1="133.9" y1="52" x2="119.9" y2="32.2"/><polyline points="120.1,39.4 119.9,32.2 126.7,34.8"/><circle cx="133.9" cy="52" r="2.5" fill="#3b82f6"/>
+<line x1="100" y1="32.1" x2="70.3" y2="32.1"/><polyline points="76.3,36.1 70.3,32.1 76.3,28.1"/><circle cx="100" cy="32.1" r="2.5" fill="#3b82f6"/>
+<line x1="66.1" y1="52" x2="52.1" y2="71.8"/><polyline points="58.8,69.2 52.1,71.8 52.3,64.6"/><circle cx="66.1" cy="52" r="2.5" fill="#3b82f6"/>
+<line x1="52" y1="100" x2="52" y2="121"/><polyline points="56,115 52,121 48,115"/><circle cx="52" cy="100" r="2.5" fill="#3b82f6"/>
+<line x1="66.1" y1="148" x2="80.1" y2="167.8"/><polyline points="79.9,160.6 80.1,167.8 73.3,165.2"/><circle cx="66.1" cy="148" r="2.5" fill="#3b82f6"/>
+<line x1="100" y1="167.9" x2="129.7" y2="167.9"/><polyline points="123.7,163.9 129.7,167.9 123.7,171.9"/><circle cx="100" cy="167.9" r="2.5" fill="#3b82f6"/>
+<line x1="133.9" y1="148" x2="147.9" y2="128.2"/><polyline points="141.2,130.8 147.9,128.2 147.7,135.4"/><circle cx="133.9" cy="148" r="2.5" fill="#3b82f6"/>
+</g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="190" y="113">x</text><text x="108" y="16">y</text><text x="68" y="146">C</text></g>
+</svg>
+</div>
+
+</details>
+
+:::danger Remark
+
+More generally, if $T$ is an invertible linear transformation, then the vector field $F\circ T$ will not admit a potential.
+
+:::
+
+::::
+
+::::info Special Case
+
+However, in this special case, given
+
+$$
+F_1(x,y)=-\frac{y}{x^2+y^2},\qquad F_2(x,y)=\frac{x}{x^2+y^2}
+$$
+$$
+\begin{align*}
+    \partial_{y}F_1&=\partial_{y}\left(\frac{-y}{x^2+y^2} \right)\\
+    &=\frac{-1}{x^2+y^2}+(-y)\partial_{y}\left(\frac{1}{x^2+y^2} \right)\\
+    &=\frac{-1}{x^2+y^2}+(-y)\frac{-1}{(x^2+y^2)^2}\cdot 2y\\
+    &=\frac{-1}{x^2+y^2}+\frac{2y^2}{(x^2+y^2)^2}\\
+    &=\frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}\\
+    &=\frac{-x^2+y^2}{(x^2+y^2)^2}
+\end{align*}
+$$
+
+Similarly, we can get:
+
+$$
+\begin{align*}
+    \partial_{x}F_2&=\partial_{x}\left(\frac{x}{x^2+y^2} \right)\\
+    &=\frac{-x^2+y^2}{(x^2+y^2)^2}
+\end{align*}
+$$
+
+However, we proved before that this does not admit a potential.
+
+:::danger Upshot
+
+It is possible that $\partial_{y}F_1=\partial_{x}F_2$ and $\mathbf{F}$ does not admit a potential!
+
+:::
+
+
+::::
+
+Then, the next natural questions are the following: 
+
+- When is it the case that $\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=0$ for any closed curve in $D$?
+-  Is there some condition so that $\partial_{y}F_1=\partial_{x}F_2$ implies that $\mathbf{F}$ admits a potential?
+
+## Simply Connected
+
+::::tip Simply Connected
+
+A domain in which any closed curve can be shrunk to a point continuously is called **Simply Connected**.
+
+:::info Theorem
+
+If $\partial_{y}F_1=\partial_{x}F_2$ and $D$ is simply connected, then $\mathbf{F}$ admits a potential.
+
+:::
+
+:::danger Example
+
+- $\mathbb{R}^2, \mathbb{R}^3, \mathbb{R}^n$ are simply connected.
+
+- $\mathbb{R}^2-\{\mathbf{0}\}$ is NOT simply connected because I cannot shrink a small loop around the origin to a point.
+
+- $\mathbb{R}^3-\{\mathbf{0}\}$ is simply connected
+
+- $\mathbb{R}^n-\{\mathbf{0}\}$ is simply connected
+
+- $\mathbb{R}^3-\text{line}$ is NOT simply connected
+
+:::
+
+::::
+
+## Idea Behind the Proof of the Theorem
+
+:::info Idea Behind the Proof of the Theorem 
+
+- The integral of an irrotational vector field is invariant under continuous deformation of a closed curve.
+
+$$
+\begin{align*}
+    \partial_{y}F_1&=\partial_{x}F_2\\
+    \partial_{z}F_1&=\partial_{x}F_3\\
+    \partial_{z}F_2&=\partial_{y}F_3\\
+\end{align*}
+$$
+
+- If $D$ is simply connected, then for any closed curve:
+
+    $$
+    \int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=0\implies \int_{\text{point}}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=0\implies \mathbf{F} \text{ admits a potential}
+    $$
+
+:::
