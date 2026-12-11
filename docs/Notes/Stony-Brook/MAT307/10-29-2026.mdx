@@ -243,3 +243,123 @@ $$
     $$
 
 :::
+
+## Exercises
+
+:::warning Quesion 1
+
+Consider 
+
+$$
+\mathbf{F}(x,y,z)=\frac{1}{x^2+y^2+z^2}(-y-z,x+z,y+x)
+$$
+
+Does it admit a potential?
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+
+
+</details>
+
+:::
+
+:::warning Question 1
+
+Consider 
+
+$$
+\mathbf{F}:\mathbb{R}^3-\{\mathbf{0}\}-\{(1,0,0)\}-\{(0,1,0)\}
+$$
+such that 
+
+$$
+\partial_{y}F_1=\partial_{x}F_2\qquad \partial_{z}F_1=\partial_{x}F_3\qquad\partial_{y}F_3=\partial_{z}F_2
+$$
+Does it admit a potential?
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+
+
+</details>
+
+:::
+
+:::info Find the Potential
+
+How can we compute a potential in general if we kow that the vvector field admits one?
+
+Let us do the case $\mathbf{F}:\mathbb{R}^2\rightarrow \mathbb{R}^2$
+
+$$
+\mathbf{F}(x,y)=\left(x^3+xy+y, \frac{y^2}{2}+\frac{x^2}{2}+x\right)
+$$
+
+Notice that
+
+$$
+\partial_{y}F_1=x+1,\qquad \partial_{x}F_2=x+1
+$$
+
+so we know by the theorem that $\mathbf{F}$ admits a potential.
+
+$$
+\mathbf{F}=\nabla g\implies 
+
+\begin{cases}
+    \partial_{x}g=x^3+xy+y\\
+    \partial_{y}g= \frac{y^2}{2}+\frac{x^2}{2}+x
+\end{cases}
+$$
+
+From the second one, integralte both sidesbased on $y$:
+
+$$
+\begin{align*}
+    g(x,y)&=\int_{0}^{y}F_2(x,t)\ \mathrm{d}t+C(x)\\
+    &=\int_{0}^{y}\left(\frac{y^2}{2}+\frac{x^2}{2}+x\right) \mathrm{d}t+C(x)\\
+    &=\frac{y^3}{6}+\frac{x^2y}{2}+xy+C(x)\\
+    \end{align*}
+$$
+
+Differentiate based on $x$
+
+$$
+\partial_{x}g=xy+y+C^{\prime}(x)
+$$
+
+As we also know from the first one where $\partial_{x}g=x^3+xy+y$:
+
+$$
+C^{\prime}(x)=x^3\implies C(x)=\frac{x^4}{4}+C
+$$
+
+Therefore the potential is:
+
+$$
+g(x,y)=\frac{y^3}{6}+\frac{x^2y}{2}+xy+\frac{x^4}{4}+C
+$$
+
+:::
+
+:::warning Exercise
+
+Given 
+
+$$
+\mathbf{F}(x,y)=(e^{x}y,e^{x}+y^2 )
+$$
+
+Does it admit a potential? If it does then find it.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+
+
+</details>
+
+:::
