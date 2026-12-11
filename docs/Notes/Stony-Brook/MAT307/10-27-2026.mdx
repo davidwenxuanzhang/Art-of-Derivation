@@ -92,7 +92,7 @@ $$
 \gamma : [a,b]\longrightarrow \mathbb{R}^n
 $$
 
-Let $C$ be the image of the curve in $\mathbb{R}^n$ (forgetting the parametrization), then the integral of a vector field along a curve, also known as flow, is defined as:
+Let $C$ be the image of the curve in $\mathbb{R}^n$ (forgetting the parametrization), then the integral of a vector field $\mathbf{F}$ along a curve, also known as flow, is defined as:
 
 $$
 \int_{C}\mathbf{F}\cdot \mathrm{d}r \coloneqq \int_{a}^{b}\mathbf{F}\big(\gamma (t) \big)\cdot \gamma^{\prime}(t)\ \mathrm{d}t
@@ -100,7 +100,7 @@ $$
 
 :::danger Remark
 
-It does not depend on the choice of a parametrization (we saw it [last time](docs/Notes/Stony-Brook/MAT307/10-22-2026.mdx#flow)) provided that we choose a parametrization going through the curve once from $A=\gamma(a)$ and $B=\gamma(b)$
+It does NOT depend on the choice of a parametrization (we saw it [last time](docs/Notes/Stony-Brook/MAT307/10-22-2026.mdx#flow)) provided that we choose a parametrization going through the curve once from $A=\gamma(a)$ and $B=\gamma(b)$
 
 :::
 
@@ -346,7 +346,7 @@ where $\mathbf{e}_i$ is a vector of the [standard basis](docs/Notes/Stony-Brook/
 $C_p$ is any curve joining from $\mathbf{0}$ to $p$, and $C_{\varepsilon_1}$ is the straight segment joining $p$ to $p+\varepsilon\mathbf{e}_1$
 
 $$
-g(p+\varepsilon\mathbf{e}_1)=\int_{C_p\cup C_{\varepsilon_{1}}}\mathbf{u}\cdot \mathrm{d}r\qquad g(p)=\int_{C_p}\mathbf{u}\cdot \mathrm{d}r
+g(p+\varepsilon\mathbf{e}_1)=\int_{C_p\cup C_{\varepsilon_{1}}}\mathbf{u}\cdot \mathrm{d}r,\qquad g(p)=\int_{C_p}\mathbf{u}\cdot \mathrm{d}r
 $$
 $$
 \implies g(p+\varepsilon \mathbf{e}_1)-g(p)=\int_{C_{\varepsilon_{1}}}\mathbf{u}\cdot \mathrm{d}r
@@ -378,9 +378,15 @@ Since $G(0)=0$, $\partial_{x}g(p)=\lim\limits_{\varepsilon\rightarrow 0}\frac{G(
 Analogously we can also get:
 
 $$
-\partial_{y}g(p)=u_2(p) \tag*{$\blacksquare$}
+\partial_{y}g(p)=u_2(p)
 $$
 
+
+Since there exists $g$ such that $\mathbf{u}=\nabla g$, therefore $\mathbf{u}$ admits a potential $g$.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
 
 </details>
 
