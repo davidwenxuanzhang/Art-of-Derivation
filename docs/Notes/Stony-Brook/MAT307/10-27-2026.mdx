@@ -391,3 +391,108 @@ Since there exists $g$ such that $\mathbf{u}=\nabla g$, therefore $\mathbf{u}$ a
 </details>
 
 :::
+
+### Examples
+
+::::warning Examples
+
+Consider $\mathbf{F}(r)=\frac{\mathbf{r}}{|r|^3}$ in $\mathbb{R}^3$, and let $C$ be the unit circle. 
+
+Let us compute $\int_{C}\mathbf{F}\cdot \mathrm{d}r=\int_{C}0=0$
+
+Does this vector field admit a potential?
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+Yes, and yes for any central vector field!
+
+We define a central vector field like this:
+
+$$
+\mathbf{F}(\mathbf{r})=\frac{\mathbf{r}}{|\mathbf{r}|}f(|\mathbf{r}|)
+$$
+
+In all these cases we can use the function $f$ to write an explicit potential for $\mathbf{F}$. Also consider a new antiderivative of $\mathbf{F}$ and we set the potential to be:
+
+$$
+\begin{align*}
+  U(\mathbf{r})&=g(|\mathbf{r}|)\\
+  \implies \nabla U(\mathbf{r})&=g^{\prime}(|\mathbf{r}|)\cdot \frac{\mathbf{r}}{|\mathbf{r}|}\\
+  &=f(|\mathbf{r}|)\cdot \frac{\mathbf{r}}{|\mathbf{r}|}\\
+  &=\mathbf{F}(\mathbf{r})
+\end{align*}
+$$
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
+</details>
+
+:::info Lemma
+
+If $\mathbf{f}(\mathbf{r})=\frac{\mathbf{r}}{|\mathbf{r}|}\cdot f(|\mathbf{r}|) $, then a potential for $\mathbf{F}$ is given by $U(\mathbf{r})=g(|\mathbf{r}|)$ where $g$ is any antiderivative of $f$.
+
+:::
+
+::::
+
+:::warning Example
+
+What is the integral of 
+
+$$
+\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}
+$$
+
+where $\mathbf{F}$ is the gravitational vector field, and ${C}$ is the line $\gamma(t)=(1,0,0)+t(1,2,1)$ and $t\in [-1,2]$?
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+$$
+\begin{align*}
+  \int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}&= U\big(\gamma(2)\big)-U\big(\gamma(-1)\big)\\
+  &=\frac{-1}{|(1,0,0)-(1,2,1)|}- \frac{-1}{|(1,0,0)+2(1,2,1)|}\\
+  &=\frac{1}{\sqrt{29}}-\frac{1}{\sqrt{5}}
+\end{align*}
+$$
+
+</details>
+
+:::
+
+:::warning Question
+
+Which of the following vector fields admit a potential?
+
+1. 
+   $$
+   \mathbf{F}(x,y)=(2y,x+y)
+   $$
+2. 
+   $$
+   \mathbf{F}(x,y)=(y,x)
+   $$
+3. 
+   $$
+   \mathbf{F}(x,y)=\frac{1}{x^2+y^2}(-y,x)
+   $$
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+1. If $\mathbf{F}=\nabla g \implies \mathbf{F}=(\partial_{x}g,\partial_{y}g)\implies \partial_{y}F_1=\partial_{x}F_2$
+
+   But in this case, we have that $\partial_{y}F_1=2\ne 1=\partial_{x}F_2$
+
+   Therefore $\mathbf{F}$ is not a gradient.
+
+2. Yes. I can take $y(x,y)=xy$
+
+3. $\partial_{y}F_1=\partial_{x}F_2$, but $\mathbf{F}$ is not a gradient.
+
+</details>
+
+:::
