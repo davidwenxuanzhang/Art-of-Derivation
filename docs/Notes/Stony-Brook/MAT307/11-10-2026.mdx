@@ -3,3 +3,398 @@ title: 11/10/2026 - Lecture 20
 sidebar_label: 11/10/2026
 sidebar_position: 21
 ---
+
+
+## Green's Theorem
+
+:::tip Green's Theorem
+
+Given a vector field $\mathbf{F}=(F_1,F_2)$ and a bounded domain $D$ that $C=\partial D$, the **Green's Theorem** says:
+
+$$
+\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=\iint_{D}(\partial_{x}F_2-\partial_{y}F_1)\ \mathrm{d}A
+$$
+
+[Last time](docs/Notes/Stony-Brook/MAT307/11-5-2026.mdx#greens-theorem) we saw how to prove this in a rectangle; this time we will prove through the region bounded by two graphs.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+Let the domain $D$ be the following:
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 260 195" width="100%" style={{ maxWidth: '300px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="The graphs of two functions g sub 1 and g sub 2 that cross at x equals a and x equals b; the region D between them for x from a to b is shaded, with its boundary C sub 1 along the upper curve g sub 1 and C sub 2 along the lower curve g sub 2 traveled counterclockwise">
+<g strokeOpacity="0.55" strokeWidth="1.3"><line x1="30" y1="170" x2="250" y2="170"/><polyline points="243,166 250,170 243,174"/><line x1="30" y1="170" x2="30" y2="14"/><polyline points="26,21 30,14 34,21"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="254" y="174">x</text><text x="38" y="16">y</text></g>
+<path d="M70,105 C110,140 170,135 220,90 C185,45 100,50 70,105 Z" fill="#3b82f6" fillOpacity="0.2" stroke="none"/>
+<g strokeOpacity="0.5" strokeDasharray="3 3" strokeWidth="1.1"><line x1="70" y1="105" x2="70" y2="170"/><line x1="220" y1="90" x2="220" y2="170"/></g>
+<g stroke="#3b82f6" strokeWidth="1.6" strokeOpacity="0.55"><path d="M44.0,82.3 L70.0,105.0"/><path d="M220.0,90.0 L246.0,66.6"/><path d="M44.0,152.7 L70.0,105.0"/><path d="M220.0,90.0 L246.0,123.4"/></g>
+<path d="M70,105 C110,140 170,135 220,90" stroke="#3b82f6" strokeWidth="2.6"/><path d="M70,105 C100,50 185,45 220,90" stroke="#3b82f6" strokeWidth="2.6"/>
+<g transform="translate(141.3 127.5) rotate(-5.4)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g><g transform="translate(143.1 60.0) rotate(175.1)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none">
+<text x="70" y="186" textAnchor="middle">a</text><text x="220" y="186" textAnchor="middle">b</text>
+<g fill="#3b82f6"><text x="99.1" y="141.1" textAnchor="middle">C<tspan fontSize="8" dy="3">2</tspan></text><text x="94.1" y="65.1" textAnchor="middle">C<tspan fontSize="8" dy="3">1</tspan></text></g>
+<g fill="#22c55e"><text x="240.0" y="58.6" textAnchor="middle">y=g<tspan fontSize="8" dy="3">2</tspan></text><text x="240.0" y="139.4" textAnchor="middle">y=g<tspan fontSize="8" dy="3">1</tspan></text></g>
+<text x="148" y="95" textAnchor="middle">D</text>
+</g>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+$D$ is the region bounded by the graph of two functions $g_1$, $g_2$.
+
+$$
+\partial D=C_1\cup C_2
+$$
+$$
+\begin{align*}
+    C_1\text{ is }\gamma_1(t):[a,b]\rightarrow \big(t,g_1(t) \big)\\
+    C_2\text{ is }\gamma_2(t):[a,b]\rightarrow \big(t,g_2(t) \big)
+\end{align*}
+$$
+
+  </div>
+</div>
+
+We want to compare the two integrals. First, the line integral, note that $C_1$ is traveled backwards:
+
+$$
+\begin{align*}
+    \int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}&=\int_{C_1}\mathbf{F}\cdot \mathrm{d}\mathbf{r}+\int_{C_2}\mathbf{F}\cdot \mathrm{d}\mathbf{r}\\
+    &=-\int_{a}^{b}\mathbf{F}\big(\gamma_1(t) \big)\cdot \gamma_1^{\prime}(t)\ \mathrm{d}t+\int_{a}^{b}\mathbf{F}\big(\gamma_2(t) \big)\cdot \gamma_2^{\prime}(t)\ \mathrm{d}t\\
+    &=-\int_{a}^{b}\Big(F_1\big(\gamma_1(t)\big),F_2\big(\gamma_1(t)\big)\Big)\cdot \big(1,g_1^{\prime}(t) \big)\ \mathrm{d}t+\int_{a}^{b}\Big(F_1\big(\gamma_2(t)\big),F_2\big(\gamma_2(t)\big)\Big)\cdot \big(1,g_2^{\prime}(t) \big)\ \mathrm{d}t\\
+    &=\underbrace{\int_{a}^{b}\Big(-F_1\big(t,g_1(t)\big)+F_1\big(t,g_2(t)\big)\Big)\ \mathrm{d}t}_{J_1}+\underbrace{\int_{a}^{b}\Big(-F_2\big(t,g_1(t)\big)g_1^{\prime}(t)+F_2\big(t,g_2(t)\big)g_2^{\prime}(t)\Big)\ \mathrm{d}t}_{J_2}
+\end{align*}
+$$
+
+Now, we rewrite the double integral and compare it with this expression:
+
+$$
+\begin{align*}
+    \iint_{D}(\partial_{x}F_2-\partial_{y}F_1)\ \mathrm{d}A&=\int_{a}^{b}\left(\int_{g_2(x)}^{g_1(x)}(\partial_{x}F_2-\partial_{y}F_1)\ \mathrm{d}y \right)\mathrm{d}x\\
+    &=\int_{a}^{b}\left(\int_{g_2(x)}^{g_1(x)}\partial_{x}F_2\ \mathrm{d}y \right)\mathrm{d}x-\int_{a}^{b}\left(\int_{g_2(x)}^{g_1(x)}\partial_{y}F_1\ \mathrm{d}y \right)\mathrm{d}x
+\end{align*}
+$$
+
+For the second integral, $F_1$ is an antiderivative of $\partial_{y}F_1$ with respect to $y$, so by the FTC:
+
+$$
+\begin{align*}
+    -\int_{a}^{b}\left(\int_{g_2(x)}^{g_1(x)}\partial_{y}F_1(x,y)\ \mathrm{d}y \right)\mathrm{d}x&=-\int_{a}^{b}\Big(F_1\big(x,g_1(x)\big)-F_1\big(x,g_2(x)\big) \Big)\ \mathrm{d}x\\
+    &=\int_{a}^{b}\Big(-F_1\big(x,g_1(x)\big)+F_1\big(x,g_2(x)\big) \Big)\ \mathrm{d}x=J_1
+\end{align*}
+$$
+
+This is exactly $J_1$. The first integral takes a bit more work, since we cannot integrate in $x$ directly. Up to dividing $[a,b]$ into subintervals, we can pretend that $g_1$, $g_2$ are invertible:
+
+$$
+\begin{align*}
+    y=g_1(x)&\iff x=h_1(y),\quad h_1=g_1^{-1}\\
+    y=g_2(x)&\iff x=h_2(y),\quad h_2=g_2^{-1}
+\end{align*}
+$$
+
+Let $c=g_1(a)=g_2(a)$ and $d=g_1(b)=g_2(b)$, we can now integrate in $x$ first:
+
+$$
+\begin{align*}
+    \iint_{D}\partial_{x}F_2\ \mathrm{d}A&=\int_{c}^{d}\left(\int_{h_1(y)}^{h_2(y)}\partial_{x}F_2(x,y)\ \mathrm{d}x \right)\mathrm{d}y\\
+    &=\int_{c}^{d}\Big(F_2\big(h_2(y),y\big)-F_2\big(h_1(y),y\big) \Big)\ \mathrm{d}y
+\end{align*}
+$$
+
+We want to compare it with $J_2$. We can use the change of variables $s=g_1(t)$, $\mathrm{d}s=g_1^{\prime}(t)\ \mathrm{d}t$ for the first term and $w=g_2(t)$, $\mathrm{d}w=g_2^{\prime}(t)\ \mathrm{d}t$ for the second term (here $t=h_1(s)$ and $t=h_2(w)$):
+
+$$
+\begin{align*}
+    J_2&=-\int_{a}^{b}F_2\big(t,g_1(t)\big)g_1^{\prime}(t)\ \mathrm{d}t+\int_{a}^{b}F_2\big(t,g_2(t)\big)g_2^{\prime}(t)\ \mathrm{d}t\\
+    &=-\int_{c}^{d}F_2\big(h_1(s),s\big)\ \mathrm{d}s+\int_{c}^{d}F_2\big(h_2(w),w\big)\ \mathrm{d}w\\
+    &=\int_{c}^{d}\Big(F_2\big(h_2(y),y\big)-F_2\big(h_1(y),y\big) \Big)\ \mathrm{d}y
+\end{align*}
+$$
+
+So the first integral is exactly $J_2$. The two integrals are the same:
+
+$$
+\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=J_1+J_2=\iint_{D}(\partial_{x}F_2-\partial_{y}F_1)\ \mathrm{d}A \tag*{$\blacksquare$}
+$$
+
+</details>
+
+:::
+
+:::info Brief Idea for the General Case
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 260 180" width="100%" style={{ maxWidth: '300px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="An irregular region D with a wavy boundary, split into many small squares by vertical and horizontal lines">
+<defs><clipPath id="blobClip"><path d="M48,30 C54.5,25.3 73.0,22.3 85,22 C97.0,21.7 109.2,26.0 120,28 C130.8,30.0 139.7,32.3 150,34 C160.3,35.7 173.0,35.0 182,38 C191.0,41.0 199.3,45.0 204,52 C208.7,59.0 207.0,72.0 210,80 C213.0,88.0 217.7,92.7 222,100 C226.3,107.3 234.7,116.3 236,124 C237.3,131.7 236.0,140.0 230,146 C224.0,152.0 213.3,157.3 200,160 C186.7,162.7 166.7,162.3 150,162 C133.3,161.7 113.0,160.3 100,158 C87.0,155.7 80.3,152.0 72,148 C63.7,144.0 56.3,140.0 50,134 C43.7,128.0 34.7,118.3 34,112 C33.3,105.7 42.3,102.0 46,96 C49.7,90.0 56.0,83.7 56,76 C56.0,68.3 47.3,57.7 46,50 C44.7,42.3 41.5,34.7 48,30 Z"/></clipPath></defs>
+<path d="M48,30 C54.5,25.3 73.0,22.3 85,22 C97.0,21.7 109.2,26.0 120,28 C130.8,30.0 139.7,32.3 150,34 C160.3,35.7 173.0,35.0 182,38 C191.0,41.0 199.3,45.0 204,52 C208.7,59.0 207.0,72.0 210,80 C213.0,88.0 217.7,92.7 222,100 C226.3,107.3 234.7,116.3 236,124 C237.3,131.7 236.0,140.0 230,146 C224.0,152.0 213.3,157.3 200,160 C186.7,162.7 166.7,162.3 150,162 C133.3,161.7 113.0,160.3 100,158 C87.0,155.7 80.3,152.0 72,148 C63.7,144.0 56.3,140.0 50,134 C43.7,128.0 34.7,118.3 34,112 C33.3,105.7 42.3,102.0 46,96 C49.7,90.0 56.0,83.7 56,76 C56.0,68.3 47.3,57.7 46,50 C44.7,42.3 41.5,34.7 48,30 Z" fill="currentColor" fillOpacity="0.06" stroke="none"/>
+<g clipPath="url(#blobClip)"><g strokeOpacity="0.55" strokeWidth="1"><line x1="30" y1="5" x2="30" y2="175"/><line x1="50" y1="5" x2="50" y2="175"/><line x1="70" y1="5" x2="70" y2="175"/><line x1="90" y1="5" x2="90" y2="175"/><line x1="110" y1="5" x2="110" y2="175"/><line x1="130" y1="5" x2="130" y2="175"/><line x1="150" y1="5" x2="150" y2="175"/><line x1="170" y1="5" x2="170" y2="175"/><line x1="190" y1="5" x2="190" y2="175"/><line x1="210" y1="5" x2="210" y2="175"/><line x1="230" y1="5" x2="230" y2="175"/><line x1="250" y1="5" x2="250" y2="175"/><line x1="10" y1="30" x2="255" y2="30"/><line x1="10" y1="50" x2="255" y2="50"/><line x1="10" y1="70" x2="255" y2="70"/><line x1="10" y1="90" x2="255" y2="90"/><line x1="10" y1="110" x2="255" y2="110"/><line x1="10" y1="130" x2="255" y2="130"/><line x1="10" y1="150" x2="255" y2="150"/></g></g>
+<path d="M48,30 C54.5,25.3 73.0,22.3 85,22 C97.0,21.7 109.2,26.0 120,28 C130.8,30.0 139.7,32.3 150,34 C160.3,35.7 173.0,35.0 182,38 C191.0,41.0 199.3,45.0 204,52 C208.7,59.0 207.0,72.0 210,80 C213.0,88.0 217.7,92.7 222,100 C226.3,107.3 234.7,116.3 236,124 C237.3,131.7 236.0,140.0 230,146 C224.0,152.0 213.3,157.3 200,160 C186.7,162.7 166.7,162.3 150,162 C133.3,161.7 113.0,160.3 100,158 C87.0,155.7 80.3,152.0 72,148 C63.7,144.0 56.3,140.0 50,134 C43.7,128.0 34.7,118.3 34,112 C33.3,105.7 42.3,102.0 46,96 C49.7,90.0 56.0,83.7 56,76 C56.0,68.3 47.3,57.7 46,50 C44.7,42.3 41.5,34.7 48,30 Z" strokeWidth="1.8"/>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+We divide our domain into several parts we know how to deal with (in each of these parts the domain is bounded by the graph of 2 functions), therefore we know the Green's Theorem holds.
+
+We just apply the Green's Theorem proved before in each part.
+
+  </div>
+</div>
+
+:::
+
+## Applications of the Green's Theorem
+
+:::info Area of a Region
+
+From what we learned before on double integral, the area of a region is:
+
+$$
+A(D)=\iint_{D}1\ \mathrm{d}A
+$$
+
+I need a vector field $\mathbf{F}$ such that $\partial_{x}F_2-\partial_{y}F_1=1$.
+
+For example: take $\mathbf{F}=(-y,0)$ or $\mathbf{F}=(0,x)$ or $\mathbf{F}=\frac{1}{2}(-y,x)$
+
+$$
+A(D)=\int_{\partial D}\mathbf{F}\cdot \mathrm{d}\mathbf{r}=\int_{\partial D}-y\ \mathrm{d}x= \int_{\partial D}x \ \mathrm{d}y= \frac{1}{2}\int_{\partial D}(x\ \mathrm{d}y-y\ \mathrm{d}x)
+$$
+
+:::
+
+:::info Area of an Ellipse
+
+Take the parametrization of $\gamma(t)=\big(a\cos(t), b\sin(t) \big)$, and as what we found in previous part:
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 260 190" width="100%" style={{ maxWidth: '300px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="An ellipse centered at the origin with semi-axis a along the x-axis and semi-axis b along the y-axis, traveled counterclockwise">
+<g strokeOpacity="0.55" strokeWidth="1.3"><line x1="20" y1="95" x2="244" y2="95"/><polyline points="237,91 244,95 237,99"/><line x1="130" y1="182" x2="130" y2="8"/><polyline points="126,15 130,8 134,15"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="248" y="99">x</text><text x="138" y="12">y</text></g>
+<ellipse cx="130" cy="95" rx="95" ry="60" fill="#3b82f6" fillOpacity="0.15" stroke="#3b82f6" strokeWidth="2.2"/>
+<g transform="translate(95.0 39.2) rotate(165.9)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g><g transform="translate(165.0 150.8) rotate(-14.1)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g>
+<g fill="currentColor" stroke="none"><circle cx="225" cy="95" r="2.2"/><circle cx="130" cy="35" r="2.2"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="225" y="111" textAnchor="middle">a</text><text x="122" y="42" textAnchor="end">b</text><text x="165" y="80" textAnchor="middle">D</text></g>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+$$
+\begin{align*}
+    A&=\int_{\partial D}\mathbf{F}\cdot \mathrm{d}\mathbf{r}\\
+        &=\int_{0}^{2\pi}\mathbf{F}\big(\gamma(t)\big)\cdot \gamma^{\prime}(t)\ \mathrm{d}t\\
+    &=\int_{0}^{2\pi}\big(-b\sin(t),0\big)\cdot \big(-a\sin(t),b\cos(t)\big)\ \mathrm{d}t\\
+    &=\int_{0}^{2\pi}ab\sin^2(t)\ \mathrm{d}t\\
+    &=\pi ab 
+\end{align*}
+$$
+
+  </div>
+</div>
+
+:::
+
+:::warning Exercise
+
+Consider $F(x,y)=\left(x^2-y,x+y^2+e^{\arctan(y)}\right)$; compute:
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+$$
+\int_{C}\mathbf{F}\cdot \mathrm{d}\mathbf{r}\text{ where } C \text{ is the triangle of vertices } (0,0),(1,0),(0,1)
+$$
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 260 190" width="100%" style={{ maxWidth: '300px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="The triangle with vertices at (0,0), (1,0) and (0,1) whose boundary C is traveled counterclockwise">
+<g strokeOpacity="0.55" strokeWidth="1.3"><line x1="20" y1="155" x2="238" y2="155"/><polyline points="231,151 238,155 231,159"/><line x1="50" y1="166" x2="50" y2="14"/><polyline points="46,21 50,14 54,21"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="242" y="159">x</text><text x="58" y="16">y</text></g>
+<path d="M50,155 L160,155 L50,45 Z" fill="#3b82f6" fillOpacity="0.15" stroke="#3b82f6" strokeWidth="2.2"/>
+<g transform="translate(105 155) rotate(0)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g><g transform="translate(105 100) rotate(-135)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g><g transform="translate(50 100) rotate(90)" stroke="#3b82f6" strokeWidth="2.2"><polyline points="-6,-5 2,0 -6,5"/></g>
+<g fill="currentColor" stroke="none"><circle cx="50" cy="155" r="2.2"/><circle cx="160" cy="155" r="2.2"/><circle cx="50" cy="45" r="2.2"/></g>
+<g fontSize="12" fill="currentColor" stroke="none"><text x="42" y="171" textAnchor="end">(0,0)</text><text x="160" y="172" textAnchor="middle">(1,0)</text><text x="42" y="49" textAnchor="end">(0,1)</text></g>
+<text x="136" y="86" fontSize="12" fontStyle="italic" fill="#3b82f6" stroke="none">C</text>
+</svg>
+</div>
+
+  </div>
+</div>
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+
+:::
+
+## Surface Integrals
+
+:::info Motivation
+
+Given $S\subseteq \mathbb{R}^{3}$, a surface (like a sphere), and a continuous function $f:\mathbb{R}^3\rightarrow \mathbb{R}$, we want to define
+
+$$
+\iint_{S}f\cdot \mathrm{d}A
+$$
+
+More specifically, we want that
+
+$$
+\iint_{S}1\ \mathrm{d}A=\operatorname{Area}(S)
+$$
+
+:::
+
+:::warning Example
+
+Consider the plane $x+z=0$ in $\mathbb{R}^3$ and $f=1$, $g(x,y,z)=x^2+y^2$
+
+Define a surface $S=\{(x,y,z) \text{ such that } x+z=0, 0\le x \le 1, 0\le y\le 1, -1\le z \le 1\}$
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 0 260 200" width="100%" style={{ maxWidth: '320px', height: 'auto' }} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="The surface S, a tilted square in the plane x plus z equals 0 lying below the unit square in the xy-plane; the map psi sends each point of the square straight down to a point of S">
+<g strokeOpacity="0.55" strokeWidth="1.3"><line x1="55" y1="75" x2="203.5" y2="115.5"/><g transform="translate(203.5 115.5) rotate(15.3)"><polyline points="-7,-4 0,0 -7,4"/></g><line x1="55" y1="75" x2="151" y2="19"/><g transform="translate(151 19) rotate(-30.3)"><polyline points="-7,-4 0,0 -7,4"/></g><line x1="55" y1="75" x2="55" y2="179"/><line x1="55" y1="75" x2="55" y2="11"/><g transform="translate(55 11) rotate(-90.0)"><polyline points="-7,-4 0,0 -7,4"/></g></g>
+<path d="M55,75 L165,185 L225,150 L115,40 Z" fill="#3b82f6" fillOpacity="0.3" stroke="#3b82f6" strokeWidth="2.2"/>
+<g strokeOpacity="0.5" strokeDasharray="3 3" strokeWidth="1.1"><line x1="165" y1="105" x2="165" y2="185"/><line x1="225" y1="70" x2="225" y2="150"/><line x1="55" y1="155" x2="165" y2="185"/></g>
+<path d="M55,75 L165,105 L225,70 L115,40 Z" fill="#22c55e" fillOpacity="0.15" stroke="#22c55e" strokeWidth="1.8"/>
+<line x1="139" y1="82.5" x2="139" y2="126.5"/><polyline points="135,120.5 139,126.5 143,120.5"/>
+<g fill="currentColor" stroke="none"><circle cx="139" cy="82.5" r="2.4"/><circle cx="139" cy="130.5" r="2.4"/></g>
+<g fontSize="12" fontStyle="italic" fill="currentColor" stroke="none"><text x="213.5" y="123.5" textAnchor="middle">x</text><text x="160" y="20" textAnchor="middle">y</text><text x="65" y="17" textAnchor="middle">z</text><text x="131" y="114" textAnchor="middle">ψ</text></g>
+<g fontSize="11" fill="currentColor" stroke="none"><text x="158" y="119" textAnchor="middle">1</text><text x="113" y="34" textAnchor="middle">1</text><text x="49" y="159" textAnchor="end">−1</text></g>
+<g fontSize="12" fontStyle="italic" stroke="none"><text x="188" y="140.8" textAnchor="middle" fill="#3b82f6">S</text><text x="172" y="72" textAnchor="middle" fill="#22c55e">[0,1]<tspan fontSize="8" dy="-5">2</tspan></text></g>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+We can parametrize this surface using $(x,y)$ coordinates
+
+$$
+\psi: \mathbb{R}\rightarrow \mathbb{R}^3, \quad (x,y\mapsto (x,y,-x))
+$$
+
+If we restrict $\psi $ to $[0,1]\times[0,1]$ and let $\psi$ parametrize our $S$
+
+$S$ is the image of $[0,1]^2$ in $\mathbb{R}^{3}$
+
+  </div>
+</div>
+
+
+
+
+:::
