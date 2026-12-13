@@ -6,7 +6,7 @@ sidebar_position: 23
 
 ## Recap
 
-If $S$ is a surface, parametrize it as $\psi(x,y)$ for some $\psi: D\subseteq \mathbb{R}^2\rightarrow \mathbb{R}^3$
+If $S$ is a surface, parametrize it as $\psi(x,y)$ for some $\psi: D\subseteq \mathbb{R}^2\rightarrow \mathbb{R}^3$.
 
 - [Tangent Vectors](docs/Notes/Stony-Brook/MAT307/9-8-2026.mdx#unit-tangent-vector): 
     $$
@@ -240,7 +240,7 @@ We call $\Phi$ regular if the normal vector is non-zero for all $x,y$. Then we d
 
     :::
 
-    We will only consider orientable surfaces $S$ with regular parametrization $\psi:D\rightarrow \mathbb{R}^3$
+    We will only consider orientable surfaces $S$ with a regular parametrization $\psi:D\rightarrow \mathbb{R}^3$.
 
     ::::
 
@@ -248,7 +248,7 @@ We call $\Phi$ regular if the normal vector is non-zero for all $x,y$. Then we d
 
 ::::tip Flux Integrals
 
-Let $\mathbf{F}:\mathbb{R}^3\rightarrow \mathbb{R}^3$ be a vector field (think of it as fluid flow). The **Flux** of $\mathbf{F}$ through $S$ tells how much fluid passes through, "positive" if aligned with $\mathbf{n}$, and "negative" if not.
+Let $\mathbf{F}:\mathbb{R}^3\rightarrow \mathbb{R}^3$ be a vector field (think of it as fluid flow). The **Flux** of $\mathbf{F}$ through $S$ tells us how much fluid passes through, "positive" if aligned with $\mathbf{n}$, and "negative" if not.
 
 :::warning Cylinder with Outward Normal
 
@@ -408,7 +408,7 @@ $$
 
 :::warning Example
 
-Find the following fluxes through the cylinder with parametrization $\psi(\theta,z)=(\cos\theta,\sin\theta,z) $, $\theta\in [0,2\pi]$, $z\in [-1,1]$
+Find the following fluxes through the cylinder with parametrization $\psi(\theta,z)=(\cos\theta,\sin\theta,z) $, $\theta\in [0,2\pi]$, $z\in [-1,1]$.
 
 $$
 \begin{align*}
@@ -456,9 +456,9 @@ $$
 
 ::::tip Curl
 
-**Curl** is an infinitesimal measure of what axis a vector field rotates around at a point.
+**Curl** is an infinitesimal measure of which axis a vector field rotates around at a point.
 
-To calculate, think of $\nabla = \left(\frac{\partial}{\partial {x}},\frac{\partial}{\partial {y}},\frac{\partial}{\partial {z}} \right)$. If $\mathbf{F}=(P,Q,R): \mathbb{R}^3\rightarrow \mathbb{R}^3$, then:
+To calculate it, think of $\nabla = \left(\frac{\partial}{\partial {x}},\frac{\partial}{\partial {y}},\frac{\partial}{\partial {z}} \right)$. If $\mathbf{F}=(P,Q,R): \mathbb{R}^3\rightarrow \mathbb{R}^3$, then:
 
 $$
 \begin{align*}
@@ -504,24 +504,24 @@ A positive sign means it is a counterclockwise rotation (according to the right-
 
     </details>
 
-2. Prove that if $\mathbf{F}=\nabla g$, then $\nabla \times\mathbf{F}=\mathbf{0}$
+2. Prove that if $\mathbf{F}=\nabla g$, then $\nabla \times\mathbf{F}=\mathbf{0}$.
 
     <details>
     <summary><span className="math-keyword">Derivation</span></summary>
 
-    Components of $\nabla \times \mathbf{F}$ are exactly the equations to check that $\mathbf{F}$ is irrotational.
+    The components of $\nabla \times \mathbf{F}$ are exactly the equations to check that $\mathbf{F}$ is irrotational.
     $$
     \frac{\partial R}{\partial y} -\frac{\partial Q}{\partial z},\ \frac{\partial P}{\partial z} -\frac{\partial R}{\partial x}, \ \frac{\partial Q}{\partial x} -\frac{\partial P}{\partial y}
     $$
 
-    So, these all being zero is equivalent to $\mathbf{F}$ being irrotational, and as we know $\nabla g$ is always irrotational, the proof is conclusive.
+    So, these all being zero is equivalent to $\mathbf{F}$ being irrotational, and as we know, $\nabla g$ is always irrotational, the proof is complete.
 
     <div style={{ textAlign: 'right' }}>
       $\blacksquare$
     </div>
 
     </details>
-     Moreover, if $\mathbf{F}$ is on a simply connected domain, irrotational implies $\mathbf{F}=\nabla g$.
+     Moreover, if $\mathbf{F}$ is defined on a simply connected domain, irrotational implies $\mathbf{F}=\nabla g$.
 
     :::danger Remark
 
@@ -542,7 +542,7 @@ A positive sign means it is a counterclockwise rotation (according to the right-
 
 ::::tip Stokes' Theorem
 
-Let $S$ be an oriented surface with boundary curve $\partial S$ which is oriented to be counterclockwise with respect to the orientation of $S$, then:
+Let $S$ be an oriented surface with boundary curve $\partial S$, which is oriented counterclockwise with respect to the orientation of $S$. Then:
 
 $$
 \iint_{S}(\nabla \times \mathbf{F})\cdot \mathrm{d}\mathbf{S}=\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r}
@@ -563,7 +563,7 @@ This is essentially just Green's Theorem, but the surface and vector field are a
 
 :::warning Example
 
-1. Find the flux of $\nabla \times \mathbf{F}$ through the unit sphere
+1. Find the flux of $\nabla \times \mathbf{F}$ through the unit sphere.
 
     <details>
     <summary><span className="math-keyword">Derivation</span></summary>
@@ -579,9 +579,9 @@ This is essentially just Green's Theorem, but the surface and vector field are a
     <details>
     <summary><span className="math-keyword">Derivation</span></summary>
 
-    Since we are taking the flux of a curl, by Stokes, it is just $\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r} $. But we can do even better than computing this! The boundary of the domain is the circle $x^2+y^2=1$. Plugging in $g(x,y)=0$, so the boundary of the graph is $x^2+y^2=1$, $z=0$ for all values of $a$. Since $\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r}$ does not depend on $a$, $\iint_{S}(\nabla \times \mathbf{F})\cdot \mathrm{d}\mathbf{S}$ also cannot, by Stokes.
+    Since we are taking the flux of a curl, by Stokes, it is just $\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r} $. But we can do even better than computing this! The boundary of the domain is the circle $x^2+y^2=1$. Plugging this in gives $g(x,y)=0$, so the boundary of the graph is $x^2+y^2=1$, $z=0$ for all values of $a$. Since $\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r}$ does not depend on $a$, $\iint_{S}(\nabla \times \mathbf{F})\cdot \mathrm{d}\mathbf{S}$ also cannot depend on $a$, by Stokes.
 
-    So, compute for $a=0$. Here, $g(x,y)=0$, so $S$ is just the unit disc in the $xy$-plane. We have $\nabla \times \mathbf{F}=(x,y,-2z)$, which is $(x,y,0)$ in the $xy$-plane. But this is parallel to the disc, so the flux is $0$.
+    So, compute it for $a=0$. Here, $g(x,y)=0$, so $S$ is just the unit disc in the $xy$-plane. We have $\nabla \times \mathbf{F}=(x,y,-2z)$, which is $(x,y,0)$ in the $xy$-plane. But this is parallel to the disc, so the flux is $0$.
 
     <div style={{ textAlign: 'right' }}>
       $\blacksquare$
@@ -593,7 +593,7 @@ This is essentially just Green's Theorem, but the surface and vector field are a
 
 :::danger Summary
 
-To compute flux of $\nabla\times \mathbf{F}$, we can either:
+To compute the flux of $\nabla\times \mathbf{F}$, we can either:
 
 1. Replace it with the flow of $\mathbf{F}$ over the boundary.
 2. Replace the surface with another one with the same boundary.
