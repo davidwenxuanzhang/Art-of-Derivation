@@ -24,7 +24,7 @@ sidebar_position: 24
     }}
   >
 
-Integral over a domain $B$ in 3-dimensional space
+Integral over a domain $B$ in 3-dimensional space.
 
   </div>
 
@@ -112,7 +112,7 @@ As usual, partition $B$ into $n$ small uniform parts $B_i$ with a point $p_i\in 
 Say $f$ is a continuous function, then:
 
 $$
-S_{n}=\sum_{i=1}^{N}f(p_i)V(B_i)\xrightarrow{n\to\infty} \iiint_{B}f\ \mathrm{d}V
+S_{n}=\sum_{i=1}^{n}f(p_i)V(B_i)\xrightarrow{n\to\infty} \iiint_{B}f\ \mathrm{d}V
 $$
 
 :::
@@ -130,7 +130,7 @@ $$
 
 :::warning Example
 
-Compute the volume of $f(x,y,z)=xy-z^4$ over $B=[0,1]^3$.
+Compute the integral of $f(x,y,z)=xy-z^4$ over $B=[0,1]^3$.
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
@@ -236,7 +236,7 @@ $$
 
 :::warning Example
 
-Find the volume of $f(x,y,z)=x+y+z$ over the domain $B: 0\le x\le 1, 0\le y\le x, 0\le z \le y^2$.
+Find the integral of $f(x,y,z)=x+y+z$ over the domain $B: 0\le x\le 1, 0\le y\le x, 0\le z \le y^2$.
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
@@ -267,11 +267,11 @@ $$
 
 ::::
 
-## Body of Solids of Revolution and Cylindrcal Coordinates
+## Body of Solids of Revolution and Cylindrical Coordinates
 
 ::::info Motivation
 
-I have some solids with cylindrical symmetricathy.
+I have some solids with cylindrical symmetry.
 
 <div
   style={{
@@ -332,9 +332,9 @@ I have some solids with cylindrical symmetricathy.
     }}
   >
 
-It is easy to descrie it using cylindrical coordinates.
+It is easy to describe them using cylindrical coordinates.
 
-Say that the radius of the cross section is $g(z)$, then
+Say that the radius of the cross section is $g(z)$, then:
 
 $$
 B=\left\{(z,r,\theta)\text{ such that }\begin{array}{l}
@@ -344,12 +344,12 @@ a\le z\le b
 \end{array}\right\}
 $$
 
-and we parametrize this with $x=r\cos\theta$ and $y=r\sin\theta$
+and we parametrize this with $x=r\cos\theta$ and $y=r\sin\theta$.
 
   </div>
 </div>
 
-However, we have to be careful when compute the volume. We can think of cylindrical coordinates as a representation of the space, and we need to understand how these coordinates dilates the volume.
+However, we have to be careful when computing the volume. We can think of cylindrical coordinates as a representation of the space, and we need to understand how these coordinates dilate the volume.
 
 Consider a small piece
 
@@ -410,7 +410,7 @@ $$
   </div>
 </div>
 
-So if I am doing the volume in cylindrical coordinates, I get
+So if I am computing the volume in cylindrical coordinates, I get
 
 $$
 V(B)=\iiint_{B}\mathrm{d}V=\iiint_{B^{\prime}}r\ \mathrm{d}r\ \mathrm{d}\theta\ \mathrm{d}z
@@ -420,7 +420,7 @@ where $B$ is in $(x,y,z)$, and $B^{\prime}$ is the same solid in $(r,\theta,z)$.
 
 :::warning Example
 
-Find the volume of the ball of radius $1$
+Find the volume of the ball of radius $1$.
 
 <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"0"}}>
   <div style={{
@@ -610,9 +610,9 @@ $$
     }}
   >
 
-$D$ is a vertical region (like in $xz$ plane)
+$D$ is a vertical region (like in the $xz$ plane).
 
-We call the solid of rotation $B$
+We call the solid of rotation $B$.
 
   </div>
 </div>
@@ -753,9 +753,9 @@ Use the formula to compute the volume of a donut.
     }}
   >
 
-$D$ is a disk of radius $a$, and its center is at distance $R>a$ from the $z$-axis
+$D$ is a disk of radius $a$, and its center is at distance $R>a$ from the $z$-axis.
 
-We call the solid of rotation $B$
+We call the solid of rotation $B$.
 
   </div>
 </div>
