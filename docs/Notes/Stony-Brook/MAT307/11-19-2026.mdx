@@ -8,12 +8,12 @@ sidebar_position: 23
 
 If $S$ is a surface, parametrize it as $\psi(x,y)$ for some $\psi: D\subseteq \mathbb{R}^2\rightarrow \mathbb{R}^3$
 
-- [Tangent Vectors](docs/Notes/Stony-Brook/MAT307/11-12-2026.mdx#flux-of-a-vector-field-through-a-surface): 
+- [Tangent Vectors](docs/Notes/Stony-Brook/MAT307/9-8-2026.mdx#unit-tangent-vector): 
     $$
     T_x=\frac{\partial \psi}{\partial x},\qquad T_y=\frac{\partial \psi}{\partial y}
     $$
 
-- [Normal Vector](docs/Notes/Stony-Brook/MAT307/11-12-2026.mdx#flux-of-a-vector-field-through-a-surface):
+- [Normal Vector](docs/Notes/Stony-Brook/MAT307/9-8-2026.mdx#unit-normal-vector):
 
     $$
     T_x\times T_y
@@ -473,7 +473,7 @@ $$
 
 :::warning Example
 
-Find the curl of $\mathbf{F}=(-y,z,0)$
+Find the curl of $\mathbf{F}=(-y,x,0)$
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
@@ -545,7 +545,7 @@ A positive sign means it is a counterclockwise rotation (according to the right-
 Let $S$ be an oriented surface with boundary curve $\partial S$ which is oriented to be counterclockwise with respect to the orientation of $S$, then:
 
 $$
-\iint_{S}(\nabla \times \mathbf{F})\cdot \mathrm{d}\mathbf{S}=\int_{\partial S}\mathbf{F}\cdot \mathrm{d}r
+\iint_{S}(\nabla \times \mathbf{F})\cdot \mathrm{d}\mathbf{S}=\int_{\partial S}\mathbf{F}\cdot \mathrm{d}\mathbf{r}
 $$
 
 :::note 
@@ -595,7 +595,7 @@ This is essentially just Green's Theorem, but the surface and vector field are a
 
 To compute flux of $\nabla\times \mathbf{F}$, we can either:
 
-1. Replace it with the flow of $\mathbf{f}$ over the boundary.
+1. Replace it with the flow of $\mathbf{F}$ over the boundary.
 2. Replace the surface with another one with the same boundary.
 
 
