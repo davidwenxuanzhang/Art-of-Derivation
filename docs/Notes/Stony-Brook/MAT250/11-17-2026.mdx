@@ -70,7 +70,11 @@ Two integers $a$ and $b$ are coprime if and only if there exist integers $m,n$ s
     \end{align*}
     $$
 
-    Therefore, $a$ and $b$ are coprime. $\blacksquare$
+    Therefore, $a$ and $b$ are coprime.
+
+    <div style={{ textAlign: 'right' }}>
+      $\blacksquare$
+    </div>
 
 </details>
 
@@ -101,7 +105,7 @@ $$
 \end{align*}
 $$
 
-Since $cm+qn\in \mathbb{Z}$, therefore:
+Since $cm+qn\in \mathbb{Z}$, it follows that:
 
 $$
 a\mid c \tag*{$\blacksquare$}
@@ -136,7 +140,19 @@ Let $X$ be a non-empty set. A **Partition** of $X$ is a collection $\Pi\subseteq
 
 :::warning Example
 
+The collections 
 
+$$
+\Pi=\big\{ \{1,2\},\{3,4,5\},\{6\},\{7,8,9,10\} \big\}
+$$
+
+and 
+
+$$
+\Pi=\big\{ \{3\},\{1,5,4\},\{8,10,2\},\{6\},\{9,7\} \big\}
+$$
+
+are two partitions of $\mathbb{N}_{10}$.
 
 :::
 
@@ -165,11 +181,19 @@ $$
 
 :::warning Examples
 
+1. On $\mathbb{Z}$, define a relation $a\sim b$ if and only if $ab>0$
 
+2. On $\mathbb{Z}$, define a relation $a\sim b$ if and only if $ab=0$
+
+3. The relation $<$ on $\mathbb{Z}$
+
+4. The relation $\le$ on $\mathbb{R}$
 
 :::
 
 ::::
+
+#### Equivalence
 
 ::::tip Definitions
 
@@ -190,11 +214,52 @@ $$
     $$
 4. An **Equivalence Relation** on $X$ is a relation that is reflexive, symmetric, and transitive.
 
-:::danger Condition
+:::warning Example
+
+Show that the relation $\sim$ defined by:
+
+$$
+(a_1,b_1)\sim(a_2,b_2)\iff a_1b_2=a_2b_1
+$$
+
+on $\mathbb{Z}\times (\mathbb{Z}\setminus \{0\})$ is an equivalence relation.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+- Reflexive: it is reflexive because $a_1b_1=a_1b_1$.
+
+- Symmetric: it is symmetric because $a_1b_2=a_2b_1\iff a_2b_1=a_1b_2$.
+
+- Transitive: it is transitive because if 
+
+    $$
+    (a_1,b_1)\sim(a_2,b_2)\quad \text{and}\quad (a_2,b_2)\sim(a_3,b_3)
+    $$
+
+    then
+
+    $$
+    a_1b_2=a_2b_1\qquad a_2b_3=a_3b_2
+    $$
+    and therefore, since $b_2\ne 0$:
+
+    $$
+    a_1b_2b_3=a_2b_1b_3=a_3b_2b_1 \implies a_1b_3=a_3b_1 \implies (a_1,b_1)\sim(a_3,b_3)
+    $$
+As all three properties hold, $\sim$ is an equivalence relation on $\mathbb{Z}\times (\mathbb{Z}\setminus \{0\})$.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
+</details>
 
 :::
 
 ::::
+
+#### Congruence Modulo
 
 ::::tip Congruence Modulo
 
@@ -213,14 +278,41 @@ Congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$.
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
+- Reflexive: it is reflexive because $a-a=0$ is divisible by $m$.
+
+- Symmetric: it is symmetric because if $a\equiv b \pmod{m}$, then $a-b=rm$ for some $r\in \mathbb{Z}$, and therefore $b-a=(-r)m$, so $b\equiv a \pmod{m}$.
+
+- Transitive: it is transitive because if
+
+    $$
+    a\equiv b \pmod {m}\quad \text{and}\quad b\equiv c \pmod{m}
+    $$
+
+    then
+
+    $$
+    a-b=r_1m\qquad b-c=r_2m
+    $$
+    for some $r_1,r_2\in \mathbb{Z}$, and therefore:
+
+    $$
+    a-c=(a-b)+(b-c)=r_1m+r_2m=(r_1+r_2)m \implies a\equiv c \pmod{m}
+    $$
+As all three properties hold, congruence modulo $m$ is an equivalence relation on $\mathbb{Z}$.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
 </details>
 
 :::
 
 ::::
 
+#### Partition Induces an Equivalence Relation
 
-:::tip
+:::tip Partition Induces an Equivalence Relation
 
 Let $\Pi$ be a partition of a non-empty set $X$. We define the relation $\sim_{\Pi}$ on $X$ as follows:
 
@@ -229,6 +321,8 @@ a\sim_{\Pi} b\iff a\text{ and }b \text{ belong to the same member of } \Pi
 $$
 
 :::
+
+#### Equivalence Class
 
 :::tip Equivalence Class
 
@@ -239,6 +333,8 @@ $$
 $$
 
 :::
+
+#### Quotient Set
 
 :::tip Quotient Set
 
