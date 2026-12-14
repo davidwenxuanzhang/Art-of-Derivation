@@ -265,7 +265,226 @@ $$
 
 ::::info One More Case
 
+Sometimes switching the integration order can solve a hard integral.
+
+:::warning Example
+
+Compute the integral of $f(x,y,z)=\sin(z^3)$ over the domain $B: x\ge 0, y\ge 0, x+y\le z, 0\le z\le 1$.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+As before, I first try the vertical slices:
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 -4 372 318" width="100%" style={{ maxWidth: 270 }} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fontSize="22" role="img" aria-label="The solid B with its shadow R in the xy-plane; a vertical segment runs from the face z = x + y up to the face z = 1">
+  <path d="M 150,215 L 8.6,284.1" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 8.6,284.1 L 15.4,275.2 L 19.8,284.2 Z" fill="currentColor" stroke="none" />
+  <path d="M 150,215 L 347.7,262.4" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 347.7,262.4 L 336.8,264.9 L 339.1,255.2 Z" fill="currentColor" stroke="none" />
+  <path d="M 150,55.3 L 150,7.3" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 150,7.3 L 155,17.3 L 145,17.3 Z" fill="currentColor" stroke="none" />
+  <path d="M 52.5,102.9 L 52.5,262.6" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" opacity="0.45" />
+  <path d="M 289.3,88.6 L 289.3,248.3" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" opacity="0.45" />
+  <text x="10.6" y="304.1" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan></text>
+  <text x="353.7" y="270.4" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">y</tspan></text>
+  <text x="160" y="19.3" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan></text>
+  <text x="36.5" y="264.6" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="285.3" y="270.3" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="135" y="52.3" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <path d="M 150,215 L 52.5,262.6 L 289.3,248.3 Z" fill="#22c55e" fillOpacity="0.3" stroke="#22c55e" strokeWidth="2" />
+  <path d="M 150,215 L 52.5,102.9 L 289.3,88.6 Z" fill="#3b82f6" fillOpacity="0.14" stroke="none" />
+  <path d="M 150,55.3 L 52.5,102.9 L 289.3,88.6 Z" fill="#3b82f6" fillOpacity="0.26" stroke="none" />
+  <path d="M 150,215 L 150,55.3" stroke="#60a5fa" strokeWidth="1.6" strokeDasharray="5 6" />
+  <path d="M 188.3,241.9 L 188.3,130.1" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="5 6" />
+  <circle cx="188.3" cy="241.9" r="3.5" fill="#f59e0b" stroke="none" />
+  <path d="M 150,215 L 52.5,102.9 L 150,55.3 L 289.3,88.6 Z M 52.5,102.9 L 289.3,88.6" stroke="#60a5fa" strokeWidth="2.2" />
+  <path d="M 188.3,130.1 L 188.3,50.2" stroke="#f59e0b" strokeWidth="3.2" />
+  <path d="M 188.3,50.2 L 194.3,61.2 L 182.3,61.2 Z" fill="#f59e0b" stroke="none" />
+  <circle cx="188.3" cy="130.1" r="3.5" fill="#f59e0b" stroke="none" />
+  <circle cx="188.3" cy="82.2" r="3.5" fill="#f59e0b" stroke="none" />
+  <text x="302" y="86" fill="#60a5fa" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="258" y="180" fill="#60a5fa" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan><tspan fontFamily="KaTeX_Main, serif"> + </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">y</tspan></text>
+  <path d="M 262,163 L 219.8,136.3" stroke="#60a5fa" strokeWidth="1" opacity="0.7" />
+  <circle cx="216.8" cy="134.3" r="3.5" fill="#60a5fa" stroke="none" />
+  <text x="98" y="251" fill="#22c55e" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">R</tspan></text>
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+$$
+\begin{align*}
+R=\{(x,y)&\text{ such that }\\
+&0\le x+y\le 1,\\
+&0\le x,\ 0\le y \}
+\end{align*}
+$$
+
+$$
+h(x,y)=x+y\le z\le 1
+$$
+
+  </div>
+</div>
+
+So:
+
+$$
+\iiint_{B}f\ \mathrm{d}V=\iint_{R}\left(\int_{x+y}^{1}\sin(z^3)\ \mathrm{d}z \right) \mathrm{d}A
+$$
+
+But this inner integral I don't know how to do. In this case, if I do the $y$ direction first, it works.
+
+To justify it a bit better, I project onto the $xz$ plane. Since $x+y\le z$ means $y\le z-x$, we have $0\le y\le z-x$. Here, $R$ is the triangle I get for $y=0$, so the inequalities above imply $0\le x$ and $x\le z\le 1$:
+
+<div
+  style={{
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: "0",
+  }}
+>
+  <div
+    style={{
+      paddingRight: "2rem",
+      borderRight: "1px solid var(--ifm-color-emphasis-300)",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="0 -4 372 318" width="100%" style={{ maxWidth: 270 }} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fontSize="22" role="img" aria-label="The solid B with the triangle R in the xz-plane; a segment in the y direction runs from y = 0 to y = z - x">
+  <path d="M 150,215 L 8.6,284.1" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 8.6,284.1 L 15.4,275.2 L 19.8,284.2 Z" fill="currentColor" stroke="none" />
+  <path d="M 150,215 L 347.7,262.4" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 347.7,262.4 L 336.8,264.9 L 339.1,255.2 Z" fill="currentColor" stroke="none" />
+  <path d="M 150,55.3 L 150,7.3" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 150,7.3 L 155,17.3 L 145,17.3 Z" fill="currentColor" stroke="none" />
+  <path d="M 52.5,102.9 L 52.5,262.6" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" opacity="0.45" />
+  <path d="M 289.3,88.6 L 289.3,248.3" stroke="currentColor" strokeWidth="1" strokeDasharray="5 6" opacity="0.45" />
+  <text x="10.6" y="304.1" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan></text>
+  <text x="353.7" y="270.4" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">y</tspan></text>
+  <text x="160" y="19.3" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan></text>
+  <text x="36.5" y="264.6" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="285.3" y="270.3" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="135" y="52.3" fill="currentColor" stroke="none" fontSize="19"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <path d="M 150,215 L 150,55.3 L 52.5,102.9 Z" fill="#22c55e" fillOpacity="0.4" stroke="none" />
+  <path d="M 150,215 L 52.5,102.9 L 289.3,88.6 Z" fill="#3b82f6" fillOpacity="0.14" stroke="none" />
+  <path d="M 150,55.3 L 52.5,102.9 L 289.3,88.6 Z" fill="#3b82f6" fillOpacity="0.26" stroke="none" />
+  <path d="M 150,215 L 150,55.3" stroke="#60a5fa" strokeWidth="1.6" strokeDasharray="5 6" />
+  <path d="M 150,215 L 52.5,102.9 L 150,55.3 L 289.3,88.6 Z M 52.5,102.9 L 289.3,88.6" stroke="#60a5fa" strokeWidth="2.2" />
+  <path d="M 150,215 L 52.5,102.9 L 150,55.3" stroke="#22c55e" strokeWidth="2.6" />
+  <path d="M 150,215 L 150,55.3" stroke="#22c55e" strokeWidth="2" strokeDasharray="5 6" />
+  <path d="M 120.7,104.7 L 187.6,120.7" stroke="#f59e0b" strokeWidth="3.2" />
+  <path d="M 187.6,120.7 L 234.9,132" stroke="#f59e0b" strokeWidth="1.8" strokeDasharray="5 6" />
+  <path d="M 234.9,132 L 222.8,135.3 L 225.6,123.6 Z" fill="#f59e0b" stroke="none" />
+  <circle cx="120.7" cy="104.7" r="3.5" fill="#f59e0b" stroke="none" />
+  <circle cx="187.6" cy="120.7" r="3.5" fill="#f59e0b" stroke="none" />
+  <text x="120" y="174" fill="#22c55e" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">R</tspan></text>
+  <text x="103" y="132" fill="#f59e0b" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">y</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Main, serif">0</tspan></text>
+  <text x="256" y="180" fill="#f59e0b" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">y</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan><tspan fontFamily="KaTeX_Main, serif"> − </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan></text>
+  <path d="M 262,163 L 192.6,124.7" stroke="#f59e0b" strokeWidth="1" opacity="0.7" />
+</svg>
+</div>
+
+  </div>
+
+  <div
+    style={{
+      paddingLeft: "2rem",
+      alignSelf: "center",
+    }}
+  >
+
+<div style={{ textAlign: 'center' }}>
+<svg viewBox="10 0 240 230" width="100%" style={{ maxWidth: 190 }} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" fontSize="20" role="img" aria-label="The triangle R in the xz-plane, between x = 0, x = z and z = 1; a horizontal segment runs from x = 0 to x = z">
+  <path d="M 46,200 L 233.5,200" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 233.5,200 L 223.5,205 L 223.5,195 Z" fill="currentColor" stroke="none" />
+  <path d="M 46,200 L 46,17" stroke="currentColor" strokeWidth="1.4" />
+  <path d="M 46,17 L 51,27 L 41,27 Z" fill="currentColor" stroke="none" />
+  <path d="M 46,200 L 46,50 L 196,50 Z" fill="#22c55e" fillOpacity="0.3" stroke="#22c55e" strokeWidth="2.4" />
+  <path d="M 46,107 L 139,107" stroke="#f59e0b" strokeWidth="3.2" />
+  <path d="M 139,107 L 128,113 L 128,101 Z" fill="#f59e0b" stroke="none" />
+  <text x="236.5" y="206" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan></text>
+  <text x="27" y="27" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan></text>
+  <text x="29" y="57" fill="currentColor" stroke="none"><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="97" y="40" fill="#22c55e" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Main, serif">1</tspan></text>
+  <text x="143" y="125.5" fill="#22c55e" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">x</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">z</tspan></text>
+  <text x="76" y="84" fill="#22c55e" stroke="none"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">R</tspan></text>
+</svg>
+</div>
+
+  </div>
+</div>
+
+So:
+
+$$
+\iint_{R}\tilde{f}\ \mathrm{d}A=\int_{0}^{1}\int_{0}^{z}\tilde{f}\ \mathrm{d}x\ \mathrm{d}z,\qquad \tilde{f}(x,z)=\int_{0}^{z-x}\sin(z^3)\ \mathrm{d}y
+$$
+
+Therefore:
+
+$$
+\begin{align*}
+    \iiint_{B}f\ \mathrm{d}V&=\int_{0}^{1}\int_{0}^{z}\int_{0}^{z-x}\sin(z^3)\ \mathrm{d}y\ \mathrm{d}x\ \mathrm{d}z\\
+    &=\int_{0}^{1}\int_{0}^{z}\left[y\sin(z^3)\right]_{0}^{z-x}\mathrm{d}x\ \mathrm{d}z\\
+    &=\int_{0}^{1}\int_{0}^{z}(z-x)\sin(z^3)\ \mathrm{d}x\ \mathrm{d}z\\
+    &=\int_{0}^{1}\left[\left(zx-\frac{x^2}{2}\right)\sin(z^3)\right]_{0}^{z}\mathrm{d}z\\
+    &=\int_{0}^{1}\frac{z^2}{2}\sin(z^3)\ \mathrm{d}z
+\end{align*}
+$$
+
+Let $u=z^3$, so $\mathrm{d}u=3z^2\ \mathrm{d}z$:
+
+$$
+\begin{align*}
+    \int_{0}^{1}\frac{z^2}{2}\sin(z^3)\ \mathrm{d}z&=\frac{1}{6}\int_{0}^{1}\sin(u)\ \mathrm{d}u\\
+    &=\frac{1}{6}\left[-\cos(u)\right]_{0}^{1}\\
+    &=\frac{1-\cos(1)}{6} \tag*{$\blacksquare$}
+\end{align*}
+$$
+
+</details>
+
+:::
+
 ::::
+
+:::danger Remark
+
+- $V(B)=\iiint_{B}1\ \mathrm{d}V$
+
+- The center of mass of an object $B$ with unit density is:
+
+    $$
+    \mathbf{c}=\frac{\iiint_{B}(x,y,z)\ \mathrm{d}V}{V(B)}
+    $$
+
+:::
 
 ## Body of Solids of Revolution and Cylindrical Coordinates
 
