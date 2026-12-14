@@ -4,4 +4,158 @@ sidebar_label: 12/1/2026
 sidebar_position: 25
 ---
 
-## Divergence of a Vector Field
+## Divergence of a Vector Field 
+
+::::tip Divergence
+
+Given a vector field $\mathbf{F}: \mathbb{R}^n\rightarrow \mathbb{R}^n$, the **Divergence** of $\mathbf{F}$ is defined as:
+
+$$
+\operatorname{Div}(\mathbf{F})\coloneqq \nabla \cdot \mathbf{F}=\partial_{x_1} F_1+\dots+ \partial_{x_n} F_n
+$$
+
+:::info Observation
+
+
+$$
+\operatorname{Div}\big(\operatorname{Curl}(\mathbf{F}) \big)=0
+$$
+
+We will have the physics interpretation after the Gauss Theorem.
+
+:::
+
+:::warning Examples of Fields with Zero Divergence
+
+- 
+    $$
+    F(x,y,z)=(2,3,4)
+    $$
+- 
+    $$
+    F(x,y,z)=\big(f_1(y,z), f_2(x,z),f_3(x,y) \big)
+    $$
+- 
+    $$
+    F(x,y,z)=\frac{\mathbf{v}}{\|\mathbf{v}\|^3},\qquad F:\mathbb{R}^3-\{0\}\rightarrow \mathbb{R}^3
+    $$
+
+    <details>
+    <summary><span className="math-keyword">Derivation</span></summary>
+
+    $$
+        F(x,y,z)=(x,y,z)\cdot \frac{1}{\left(\sqrt{x^2+y^2+z^2}\right)^3}=(x,y,z)\cdot\left(x^2+y^2+z^2\right)^{-\frac{3}{2}}
+    $$
+    $$
+    \begin{align*}
+        \partial_{x}F_1&=\partial_{x}\big(x \cdot(x^2+y^2+z^2)^{-\frac{3}{2}}\big)\\
+        &=1(x^2+y^2+z^2)^{-\frac{3}{2}}+x\big(-\frac{3}{2}(x^2+y^2+z^2)^{\left(-\frac{3}{2}-1\right)} \big)\cdot 2x\\
+        &=\frac{x^2+y^2+z^2}{\left(\sqrt{x^2+y^2+z^2} \right)^5}-\frac{3}{2}\cdot \frac{2x^2}{\left(\sqrt{x^2+y^2+z^2} \right)^5}\\
+        &=\frac{y^2+z^2-2x^2}{\left(\sqrt{x^2+y^2+z^2} \right)^5}
+    \end{align*}
+    $$
+        Similarly:
+
+    $$
+    \partial_{y}F_2= \frac{x^2+z^2-2y^2}{\left(\sqrt{x^2+y^2+z^2} \right)^5}\qquad \partial_{z}F_3=\frac{x^2+y^2-2z^2}{\left(\sqrt{x^2+y^2+z^2} \right)^5}
+    $$
+
+    $$
+    \implies \partial_{x}F_1+\partial_{y}F_2+\partial_{z}F_3=0 \tag*{$\blacksquare$}
+    $$
+
+    </details>
+
+:::
+
+
+:::note
+
+For us, the divergence is the right operator to unite a 3-dimensional FTL.
+
+:::
+
+::::
+
+## Gauss Theorem
+
+::::tip Gauss Theorem
+
+Given a region $D$ with smooth (or piecewise smooth) boundary, we have
+
+$$
+\iint_{\partial D}\mathbf{F}\cdot \mathbf{n} \ \mathrm{d}A=\iiint_{D}\operatorname{Div}(\mathbf{F})\ \mathrm{d}V
+$$
+
+where the left is the flux integral, and $\mathbf{n}$ is an outward (with respect to $D$) pointing normal vector.
+
+:::danger Remark
+
+- In order to apply Gauss' Theorem, $\mathbf{F}$ must be defined and differentiable over the whole $D$!
+
+<hr/>
+
+- $\partial D$ might have several pieces.
+
+    <div style={{ textAlign: 'center' }}>
+      <svg viewBox="112 62 690 376" width="100%" style={{ maxWidth: 380 }} fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="A region D with a spherical hole: its boundary is the outer surface S1 together with the inner sphere S2, with normals pointing out of D">
+        <path d="M 168,212 C 167.7,190 171,174.3 180,160 C 189,145.7 204.5,133 222,126 C 239.5,119 263.7,116 285,118 C 306.3,120 329.2,131 350,138 C 370.8,145 387.5,155.5 410,160 C 432.5,164.5 463.3,162 485,165 C 506.7,168 527.2,170.8 540,178 C 552.8,185.2 562,195.7 562,208 C 562,220.3 553.3,235 540,252 C 526.7,269 503.7,292.3 482,310 C 460.3,327.7 434.5,345.3 410,358 C 385.5,370.7 360.8,381 335,386 C 309.2,391 276.8,392.7 255,388 C 233.2,383.3 216.2,374 204,358 C 191.8,342 188,316.3 182,292 C 176,267.7 168.3,234 168,212 Z M 246,244 a 42,42 0 1 0 84,0 a 42,42 0 1 0 -84,0 Z" fill="#3b82f6" fillOpacity="0.22" fillRule="evenodd" stroke="none" />
+        <path d="M 168,208.7 C 205,160 480,140 562,208" stroke="#22c55e" strokeWidth="1.5" strokeDasharray="6 6" opacity="0.6" />
+        <path d="M 168,208.7 C 195,345 465,350 562,208" stroke="#22c55e" strokeWidth="1.5" opacity="0.6" />
+        <path d="M 168,212 C 167.7,190 171,174.3 180,160 C 189,145.7 204.5,133 222,126 C 239.5,119 263.7,116 285,118 C 306.3,120 329.2,131 350,138 C 370.8,145 387.5,155.5 410,160 C 432.5,164.5 463.3,162 485,165 C 506.7,168 527.2,170.8 540,178 C 552.8,185.2 562,195.7 562,208 C 562,220.3 553.3,235 540,252 C 526.7,269 503.7,292.3 482,310 C 460.3,327.7 434.5,345.3 410,358 C 385.5,370.7 360.8,381 335,386 C 309.2,391 276.8,392.7 255,388 C 233.2,383.3 216.2,374 204,358 C 191.8,342 188,316.3 182,292 C 176,267.7 168.3,234 168,212 Z" stroke="#22c55e" strokeWidth="2.6" />
+        <circle cx="288" cy="244" r="42" stroke="#f59e0b" strokeWidth="2.6" />
+        <path d="M 171.8,178.2 L 145.9,170.5" stroke="#22c55e" strokeWidth="1.8" /><path d="M 137.3,168 L 147.2,166.1 L 144.6,174.9 Z" fill="#22c55e" stroke="none" />
+        <path d="M 244,119.9 L 239.2,93.3" stroke="#22c55e" strokeWidth="1.8" /><path d="M 237.5,84.4 L 243.7,92.5 L 234.6,94.1 Z" fill="#22c55e" stroke="none" />
+        <path d="M 338.9,134 L 348.3,108.7" stroke="#22c55e" strokeWidth="1.8" /><path d="M 351.5,100.3 L 352.7,110.3 L 344,107.1 Z" fill="#22c55e" stroke="none" />
+        <path d="M 430.1,162.4 L 431.8,135.4" stroke="#22c55e" strokeWidth="1.8" /><path d="M 432.3,126.5 L 436.3,135.7 L 427.2,135.2 Z" fill="#22c55e" stroke="none" />
+        <path d="M 526.6,172.6 L 534.2,146.7" stroke="#22c55e" strokeWidth="1.8" /><path d="M 536.7,138.1 L 538.6,148 L 529.8,145.4 Z" fill="#22c55e" stroke="none" />
+        <path d="M 543.9,247 L 565.5,263.1" stroke="#22c55e" strokeWidth="1.8" /><path d="M 572.7,268.5 L 562.7,266.8 L 568.2,259.5 Z" fill="#22c55e" stroke="none" />
+        <path d="M 475.4,315.3 L 492.1,336.5" stroke="#22c55e" strokeWidth="1.8" /><path d="M 497.6,343.6 L 488.4,339.4 L 495.7,333.7 Z" fill="#22c55e" stroke="none" />
+        <path d="M 393.4,366.2 L 404.8,390.6" stroke="#22c55e" strokeWidth="1.8" /><path d="M 408.6,398.8 L 400.7,392.6 L 409,388.7 Z" fill="#22c55e" stroke="none" />
+        <path d="M 299.8,390.3 L 301.4,417.3" stroke="#22c55e" strokeWidth="1.8" /><path d="M 301.9,426.3 L 296.8,417.6 L 306,417 Z" fill="#22c55e" stroke="none" />
+        <path d="M 209.8,364.8 L 190.4,383.6" stroke="#22c55e" strokeWidth="1.8" /><path d="M 184,389.8 L 187.2,380.2 L 193.6,386.9 Z" fill="#22c55e" stroke="none" />
+        <path d="M 177.8,274.4 L 151.5,280.4" stroke="#22c55e" strokeWidth="1.8" /><path d="M 142.7,282.4 L 150.5,275.9 L 152.5,284.9 Z" fill="#22c55e" stroke="none" />
+        <path d="M 326.8,260.1 L 316.6,255.9" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 308.3,252.4 L 318.4,251.6 L 314.9,260.1 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 304.1,282.8 L 299.9,272.6" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 296.4,264.3 L 304.1,270.9 L 295.6,274.4 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 271.9,282.8 L 276.1,272.6" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 279.6,264.3 L 280.4,274.4 L 271.9,270.9 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 249.2,260.1 L 259.4,255.9" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 267.7,252.4 L 261.1,260.1 L 257.6,251.6 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 249.2,227.9 L 259.4,232.1" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 267.7,235.6 L 257.6,236.4 L 261.1,227.9 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 271.9,205.2 L 276.1,215.4" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 279.6,223.7 L 271.9,217.1 L 280.4,213.6 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 304.1,205.2 L 299.9,215.4" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 296.4,223.7 L 295.6,213.6 L 304.1,217.1 Z" fill="#f59e0b" stroke="none" />
+        <path d="M 326.8,227.9 L 316.6,232.1" stroke="#f59e0b" strokeWidth="1.8" /><path d="M 308.3,235.6 L 314.9,227.9 L 318.4,236.4 Z" fill="#f59e0b" stroke="none" />
+        <g fill="currentColor" stroke="none" fontSize="30">
+          <text x="405" y="232" fontSize="36"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">D</tspan></text>
+          <text x="520" y="222" fill="#22c55e"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">S</tspan><tspan fontFamily="KaTeX_Main, serif" fontSize="0.7em" dy="5">1</tspan><tspan dy="-5">&#8203;</tspan></text>
+          <text x="333" y="292" fill="#f59e0b"><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">S</tspan><tspan fontFamily="KaTeX_Main, serif" fontSize="0.7em" dy="5">2</tspan><tspan dy="-5">&#8203;</tspan></text>
+          <text x="600" y="250" fontSize="30"><tspan fontFamily="KaTeX_Main, serif">∂</tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">D</tspan><tspan fontFamily="KaTeX_Main, serif"> = </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">S</tspan><tspan fontFamily="KaTeX_Main, serif" fontSize="0.7em" dy="5">1</tspan><tspan dy="-5">&#8203;</tspan><tspan fontFamily="KaTeX_Main, serif"> ∪ </tspan><tspan fontFamily="KaTeX_Math, serif" fontStyle="italic">S</tspan><tspan fontFamily="KaTeX_Main, serif" fontSize="0.7em" dy="5">2</tspan><tspan dy="-5">&#8203;</tspan></text>
+        </g>
+      </svg>
+    </div>
+
+<hr/>
+
+- Geometric/Physical Interpretation: Imagine that $\mathbf{F}$ is the velocity field of a river or a fluid. Around a point $p$, $\operatorname{Div}\mathbf{F}$ tells me if the amount of fluid at $p$ is increasing ($\operatorname{Div}\mathbf{F}>0$) or decreasing ($\operatorname{Div}\mathbf{F}<0$) at $p$.
+
+:::
+
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+</details>
+
+::::
+
+### Exercises/Applications
+
+:::info Case I
+
+
+
+:::
+
+:::info Case II
+
+
+
+:::
