@@ -7,6 +7,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import remarkTocMath from './src/remark/tocMath';
 
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
@@ -58,7 +59,7 @@ const config = {
         sidebarCollapsible: true,
         editUrl:
           'https://github.com/davidwenxuanzhang/Art-of-Derivation/blob/main/',
-        remarkPlugins: [remarkMath],
+        remarkPlugins: [remarkMath, remarkTocMath],
         rehypePlugins: [rehypeKatex],
         showLastUpdateAuthor: true,
         showLastUpdateTime: true,
