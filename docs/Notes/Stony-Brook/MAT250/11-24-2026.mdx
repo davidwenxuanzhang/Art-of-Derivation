@@ -4,11 +4,76 @@ sidebar_label: 11/24/2026
 sidebar_position: 17
 ---
 
-## Cancelation Law
+## Linear Congruences
 
-::::tip Cancelation Law
+### Remainders Modulo $m$
 
-Suupose $a\in \mathbb{Z}^{+}$ which divides $m$, then:
+Recall from [Congruence Modulo](./11-17-2026.mdx#congruence-modulo) that for $m\in \mathbb{Z}^{+}$ and $a,b\in \mathbb{Z}$, $a\equiv b\pmod{m}\iff m\mid {(a-b)}$.
+
+We denote by $R_{m}$ the set of all possible remainders when dividing by $m$:
+
+$$
+R_{m}=\{0,1,\dots,m-1\}
+$$
+
+::::info Proposition
+
+Given an integer $a$, there exists a unique $r\in R_{m}$ such that $a\equiv r\pmod{m}$.
+
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+For any $a\in \mathbb{Z}$, by the [Division Theorem](./11-12-2026.mdx#division-theorem), there exist unique integers $q$ and $r$ such that:
+
+$$
+a=mq+r,\qquad 0\le r <m
+$$
+
+Therefore, $a-r=mq$, which implies that:
+
+$$
+a\equiv r \pmod{m}
+$$
+
+Conversely, if $r\in R_{m}$ satisfies $a\equiv r \pmod{m}$, then $a=mq+r$ for some $q\in \mathbb{Z}$. Since $0\le r <m$, the uniqueness follows from the Division Theorem.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
+</details>
+
+::::
+
+
+::::tip Remainder Map
+
+Define the **Remainder Map**
+
+$$
+r_{m}: \mathbb{Z}\longrightarrow R_{m}
+$$
+
+by:
+
+$$
+r_{m}(a)=r\iff a\equiv r \pmod{m}, \qquad r\in R_{m}
+$$
+
+:::info Proposition
+
+Two integers $a$ and $b$ are congruent modulo $m$ if and only if $r_{m}(a)=r_{m}(b)$.
+
+:::
+
+::::
+
+### Cancellation in Congruences
+
+::::tip Cancellation Law
+
+Suppose $a\in \mathbb{Z}^{+}$ divides $m$, then:
 
 $$
 ab_1\equiv ab_2 \pmod{m}\iff b_1\equiv b_2\pmod{\frac{m}{a}}
@@ -17,11 +82,24 @@ $$
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
+We have:
+
+$$
+\begin{align*}
+    ab_{1}\equiv ab_{2}\pmod{m}&\iff m\mid{(ab_1-ab_2)}\\
+    &\iff m\mid a(b_1-b_2)\\
+    &\iff a(b_1-b_2)=mq\text{ for some }q\in \mathbb{Z}\\
+    &\iff b_1-b_2=\frac{m}{a}q\text{ for some }q\in \mathbb{Z}\\
+    &\iff \frac{m}{a}\mid (b_1-b_2)\\
+    &\iff b_1\equiv b_2 \pmod{\frac{m}{a}} \tag*{$\blacksquare$}
+\end{align*}
+$$
+
 </details>
 
 :::info Coprime Scenario
 
-Suppose $a\in \mathbb{Z}$ and $\operatorname{gcd}(a,m)=1$, then
+Suppose $a\in \mathbb{Z}$ and $\operatorname{gcd}(a,m)=1$, then:
 
 $$
 ab_1\equiv ab_2 \pmod{m}\iff b_1\equiv b_2\pmod{m}
@@ -29,26 +107,91 @@ $$
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
 
+- $\implies$ direction:
+
+    Suppose that:
+
+    $$
+    ab_1\equiv ab_2\pmod{m}
+    $$
+
+    Then:
+
+    $$
+    \begin{align*}
+        ab_1\equiv ab_2\pmod{m}&\implies m\mid (ab_1-ab_2)\\
+        &\implies m\mid a(b_1-b_2)\\
+        &\implies m\mid (b_1-b_2)
+    \end{align*}
+    $$
+
+    where the last implication follows from the fact that $\gcd(a,m)=1$. Therefore, $b_1\equiv b_2\pmod{m}$.
+
+- $\impliedby$ direction:
+
+    Suppose $b_1\equiv b_2\pmod{m}$. Since $a\equiv a\pmod{m}$, by the [multiplication property of congruences](./11-19-2026.mdx#arithmetic-with-congruences), we get $ab_1\equiv ab_2\pmod{m}$.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
 </details>
 :::
 
 ::::
 
-## Linear Congurence Equation
+### Solving Linear Congruence Equations
 
-:::warning Linear Congurence Equation
+:::warning Linear Congruence Equation
 
-Linear congurence equation asks shows that given $x\in \mathbb{Z}^{+}$,  $a,b\in \mathbb{Z}$, how can we find $x\in \mathbb{Z}$ such that $ax\equiv b \pmod{m}$?
+In a linear congruence equation, given $m\in \mathbb{Z}^{+}$ and $a,b\in \mathbb{Z}$, we want to find $x\in \mathbb{Z}$ such that:
 
+$$
+ax\equiv b \pmod{m}
+$$
 
 :::
 
 :::info Proposition
 
-Given $m\in \mathbb{Z}^{+}$, $a,b\in \mathbb{Z}$. If there exists a common divisor of $a$ and $m$ which does not divides $b$, then $ax\equiv b \pmod{m}$ has no solution.
+Let $m\in \mathbb{Z}^{+}$ and $a,b\in \mathbb{Z}$. If there exists a common divisor of $a$ and $m$ which does not divide $b$, then $ax\equiv b \pmod{m}$ has no solution.
 
 <details>
 <summary><span className="math-keyword">Derivation</span></summary>
+
+Suppose that $c$ is a common divisor of $a$ and $m$ which does not divide $b$.
+
+Assume, for the sake of contradiction, that $x_0$ is a solution of:
+
+$$
+ax\equiv b\pmod{m}
+$$
+
+Then there exists $q\in \mathbb{Z}$ such that $ax_{0}-b=mq$.
+
+Since $c\mid a$ and $c\mid m$, we have $a=ca_1$ for some $a_1\in \mathbb{Z}$ and $m=cm_1$ for some $m_1\in \mathbb{Z}$.
+
+Therefore:
+
+$$
+\begin{align*}
+    b&=ax_0-mq\\
+    &=ca_1x_0-cm_1q\\
+    &=c(a_1x_0-m_1q)
+\end{align*}
+$$
+
+Since $a_1x_0-m_1q\in \mathbb{Z}$, this implies that $c\mid b$. However, this contradicts the assumption that $c\nmid b$. Therefore, the linear congruence
+
+$$
+ax\equiv b \pmod{m}
+$$
+
+has no solution.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
 
 </details>
 
@@ -56,12 +199,82 @@ Given $m\in \mathbb{Z}^{+}$, $a,b\in \mathbb{Z}$. If there exists a common divis
 
 :::info Corollary
 
-The necessary condition for the existence of solution of the equation $ax\equiv b \pmod{m} $ is that $\operatorname{gcd}(a,m)\mid b$
+The necessary condition for the existence of a solution of the equation $ax\equiv b \pmod{m}$ is that $\operatorname{gcd}(a,m)\mid b$.
 
 :::
 
-:::info Proposition
+### Linear Congruence: The Coprime Case
 
-If $\operatorname{gcd}(a,m)=1$, then $ax\equiv b\pmod{m}$ has no solution
+:::tip Coprime Case
+
+If $\operatorname{gcd}(a,m)=1$, then the linear congruence $ax\equiv b\pmod{m}$ has a solution, which is unique up to congruence modulo $m$.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+- Has a solution:
+
+    Since $a$ and $m$ are coprime with $\gcd(a,m)=1$, according to [Bézout’s Identity](./11-12-2026.mdx#consequences-of-the-euclidean-algorithm), there exist $u,v\in \mathbb{Z}$ such that:
+
+    $$
+    au+mv=1
+    $$
+
+    Multiplying both sides by $b$:
+
+    $$
+    \begin{align*}
+        (au)b+(mv)b&=b\\
+        a(ub)-b&=m(-vb)\\
+        \implies a(ub)&\equiv b \pmod{m}
+    \end{align*}
+    $$
+
+    Therefore, $x=ub$ is a solution of the linear congruence.
+
+- Uniqueness up to congruence modulo $m$:
+
+    Suppose that $x_1$ and $x_2$ are two solutions, that is:
+
+    $$
+    ax_1\equiv b\pmod{m},\qquad ax_2\equiv b \pmod{m}
+    $$
+
+    Then, as [congruence modulo $m$ is an equivalence relation](./11-17-2026.mdx#congruence-modulo):
+
+    $$
+    ax_1\equiv ax_2 \pmod{m}
+    $$
+
+    Since $\gcd(a,m)=1$, by the [cancellation law of congruences](#cancellation-in-congruences), we get:
+
+    $$
+    x_1\equiv x_2\pmod{m}
+    $$
+
+    Hence, the solution is unique up to congruence modulo $m$.
+
+<div style={{ textAlign: 'right' }}>
+  $\blacksquare$
+</div>
+
+</details>
+
+:::
+
+### Linear Congruence: The General Case
+
+:::tip General Case
+
+
+Let $m$ be a positive integer and let $a,b\in \mathbb{Z}$. The linear congruence
+
+$$
+ax\equiv b\pmod{m}
+$$
+
+has a solution if and only if $\gcd(a,m)\mid b$.
+
+In this case, the number of distinct solutions modulo $m$ is exactly $\gcd(a,m)$.
 
 :::
