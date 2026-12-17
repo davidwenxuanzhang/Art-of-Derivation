@@ -3,3 +3,209 @@ title: 12/1/2026 - Lecture 17
 sidebar_label: 12/1/2026
 sidebar_position: 18
 ---
+
+## Linear Congruences and Arithmetic Modulo $m$
+
+### Last Time
+
+:::info Theorem
+
+1. Let $m\in \mathbb{Z}^{+}$ and $a,b \in \mathbb{Z}$. If $\gcd(a,m)\nmid b$, then the linear congruence $ax\equiv b\pmod{m}$ has no solution.
+
+<hr/>
+
+2. Let $m\in \mathbb{Z}^{+}$ and $a,b\in \mathbb{Z}$. If $\gcd(a,m)=1$, then the linear congruence $ax\equiv b\pmod{m}$ has a unique solution up to congruence modulo $m$.
+
+:::
+
+### General Linear Congruence
+
+::::tip General Linear Congruence
+
+Let $m\in \mathbb{Z}^{+}$ and $a,b\in \mathbb{Z}$. If $\gcd(a,m)\mid b$, then the linear congruence $ax\equiv b\pmod{m}$ has a solution. Moreover, the number of distinct solutions modulo $m$ is exactly $\gcd(a,m)$.
+
+<details>
+<summary><span className="math-keyword">Derivation</span></summary>
+
+- Has a solution:
+
+    Let $d=\gcd(a,m)$, then we get:
+
+    $$
+    a=da_1,\qquad m=dm_1
+    $$
+
+    Then:
+
+    $$
+    \gcd(a_1,m_1)=1
+    $$
+
+    Since $d\mid b$, we can also write:
+
+    $$
+    b=db_1
+    $$
+
+    Writing this back into the linear congruence:
+
+    $$
+    da_1x\equiv db_1\pmod{dm_1}
+    $$
+
+    By the [cancellation law](./11-24-2026.mdx#cancellation-in-congruences):
+
+    $$
+    a_1x\equiv b_1\pmod{m_1}
+    $$
+
+    By the previous theorem, when $\gcd(a_1,m_1)=1$, the linear congruence $a_1x\equiv b_1 \pmod{m_1}$ has a solution, and thus the original linear congruence also has a solution.
+
+- Has exactly $\gcd(a,m)$ solutions:
+
+    Let $r_1\in R_{m_1}\coloneqq \{0,1,\dots,m_1-1\}$ be the unique representation of this solution in $R_{m_1}$, then $r_1$ is also a solution of:
+
+    $$
+    ax\equiv b \pmod{m}
+    $$
+
+    Now let $x$ be any solution of the original congruence, then:
+
+    $$
+    x\equiv r_1\pmod{m_1},\qquad r_1\in R_{m_1}
+    $$
+
+    Therefore:
+
+    $$
+    x-r_1=m_1k
+    $$
+
+    for some $k\in \mathbb{Z}$, so
+    
+    $$
+    x=r_1+m_1k
+    $$
+
+    By the [Division Theorem](./11-12-2026.mdx#division-theorem), we get:
+
+    $$
+    k=qd+r,\quad q,r\in \mathbb{Z},\quad 0\le r<d
+    $$
+
+    Consequently:
+
+    $$
+    \begin{align*}
+        x&=r_1+m_1(qd+r)\\
+        &=r_1+m_1qd+m_1r\\
+        &=(r_1+m_1r)+qm
+    \end{align*}
+    $$
+
+    where we have used $m=dm_1$. Therefore:
+
+    $$
+    x\equiv r_1+m_1r\pmod{m},\qquad 0\le r<d
+    $$
+
+    Hence, $r_1+m_1r$ solves the reduced congruence and therefore also solves the original congruence. We next verify that these solutions are distinct modulo $m$. Suppose that:
+
+    $$
+    r_1+m_1r\equiv r_1+m_1s\pmod{m},\qquad 0\le r,s<d
+    $$
+
+    Then:
+
+    $$  
+    m\mid m_1(r-s)
+    $$
+
+    Since $m=dm_1$, it follows that:
+
+    $$
+    d\mid (r-s)
+    $$
+
+    But $|r-s|<d$, so $r=s$.
+
+    Therefore, the congruence $ax\equiv b \pmod{m}$ has exactly $d$ distinct solution classes modulo $m$, namely:
+
+    $$
+    [r_1]_m,\ [r_1+m_1]_m, \ \dots, \  [r_1+(d-1){m_1}]_m \tag*{$\blacksquare$}
+    $$
+
+</details>
+
+::::
+
+### Congruence Classes Modulo $m$
+
+::::tip Congruence Classes
+
+Fix $m\in \mathbb{Z}^{+}$. We write $\mathbb{Z}_m$ for the set of **Congruence Classes Modulo $m$**. For $a\in \mathbb{Z}$, its congruence class modulo $m$ is:
+
+$$
+[a]_m=\{x\in \mathbb{Z}:x\equiv a\pmod{m}\}
+$$
+
+Thus:
+
+$$
+\mathbb{Z}_m=\{[a]_m:a\in \mathbb{Z}\}
+$$
+
+:::note 
+
+The set $\mathbb{Z}_m$ is finite and has cardinality $m$. Indeed:
+
+$$
+\begin{align*}
+    \mathbb{Z}_m&=\{[r]_m: r\in \mathbb{Z}, \ 0\le r<m \}\\
+    &=\{[r]_m: r\in \mathbb{Z}, \ 0\le r\le{m-1} \}\\
+    &=\{[0]_m,[1]_m,\dots, [m-1]_m \}
+\end{align*}
+$$
+
+:::
+
+::::
+
+### Arithmetic in $\mathbb{Z}_m$
+
+::::tip Definition
+
+Addition, subtraction, and multiplication of elements of $\mathbb{Z}_{m}$ are defined by:
+
+$$
+\begin{align*}
+    [a]_m+[b]_m&=[a+b]_m\\
+    [a]_m-[b]_m&=[a-b]_m\\
+    [a]_m\cdot[b]_m&=[ab]_m
+\end{align*}
+$$
+
+
+::::
+
+
+
+### Multiplicative Inverses
+
+::::tip Multiplicative Inverses
+
+
+An element $[a]_m\in \mathbb{Z}_m$ is called **Invertible** if there exists an integer $a^{\prime}\in \mathbb{Z}$ such that:
+
+$$
+[a]_m\cdot [a^{\prime}]_m=[1]_m
+$$
+
+The element $[a^{\prime}]_m\in \mathbb{Z}_m$ is called the **Multiplicative Inverse** of $[a]_m$, and we write:
+
+$$
+[a]_m^{-1}= [a^{\prime}]_m
+$$
+
+
+::::
