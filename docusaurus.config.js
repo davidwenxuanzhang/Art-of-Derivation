@@ -56,6 +56,14 @@ const config = {
     ({
       docs: {
         sidebarPath: './sidebars.js',
+        // Hidden for now: remove the last entry to show the Putnam Seminar notes again.
+        exclude: [
+          '**/_*.{js,jsx,ts,tsx,md,mdx}',
+          '**/_*/**',
+          '**/*.test.{js,jsx,ts,tsx}',
+          '**/__tests__/**',
+          '**/Putnam-Seminar.mdx/**',
+        ],
         sidebarCollapsible: true,
         editUrl:
           'https://github.com/davidwenxuanzhang/Art-of-Derivation/blob/main/',
