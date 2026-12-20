@@ -6,7 +6,7 @@ sidebar_position: 3
 
 ## Introduction
 
-[MAT 200 - Logic, Language and Proof](https://catalog.stonybrook.edu/preview_course_nopop.php?catoid=8&coid=10744) is an introductory math course on mathematical proof. It is a wholesome introduction to how college-level mathematics works. Two weeks later, students may choose to move into a more advanced version of this class, [MAT 250](docs/Notes/Stony-Brook/MAT250/index.md).
+[MAT 200 - Logic, Language and Proof](https://catalog.stonybrook.edu/preview_course_nopop.php?catoid=8&coid=10744) is an introductory math course on mathematical proof. It is a wholesome introduction to how college-level mathematics works. Two weeks later, students may choose to move into a more advanced version of this class, which is [MAT 250](docs/Notes/Stony-Brook/MAT250/index.md).
 
 ## Section
 
