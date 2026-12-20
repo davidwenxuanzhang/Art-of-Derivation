@@ -207,33 +207,24 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
+                label: 'About',
+                to: '/docs/About',
               },
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
+                label: 'Mathematics',
+                to: '/docs/Mathematics/Algebra',
               },
               {
-                label: 'Tutorial',
-                to: '/docs/intro',
-              },
-            ],
-          },
-          {
-            title: 'Community',
-            items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'Statistics',
+                to: '/docs/Statistics/Probability-Theory',
               },
               {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
+                label: 'Physics',
+                to: '/docs/Physics/Mechanics',
               },
               {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
+                label: 'Notes',
+                to: '/docs/Notes/Stony-Brook',
               },
             ],
           },
@@ -242,7 +233,7 @@ const config = {
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/facebook/docusaurus',
+                href: 'https://github.com/davidwenxuanzhang/Art-of-Derivation',
               },
             ],
           },
