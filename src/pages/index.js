@@ -33,7 +33,7 @@ function buildPool(base) {
     { type: 'formula', html: k(String.raw`f(x) = \frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}`) },
 
     // Normal distribution bell curve
-    { type: 'svg', svg: `<svg width="200" height="90" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+    { type: 'svg', width: 200, svg: `<svg width="200" height="90" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
       <polyline
         points="0,88 10,88 20,87 30,85 40,80 50,70 60,54 70,35 80,18 90,9 100,6 110,9 120,18 130,35 140,54 150,70 160,80 170,85 180,87 190,88 200,88"
         stroke="rgba(255,255,255,0.75)" stroke-width="2" fill="none" stroke-linejoin="round"/>
@@ -41,7 +41,7 @@ function buildPool(base) {
     </svg>` },
 
     // Unit circle
-    { type: 'svg', svg: `<svg width="120" height="120" viewBox="-1.4 -1.4 2.8 2.8" xmlns="http://www.w3.org/2000/svg">
+    { type: 'svg', width: 120, svg: `<svg width="120" height="120" viewBox="-1.4 -1.4 2.8 2.8" xmlns="http://www.w3.org/2000/svg">
       <circle cx="0" cy="0" r="1" stroke="rgba(255,255,255,0.55)" stroke-width="0.06" fill="none"/>
       <line x1="-1.3" y1="0" x2="1.3" y2="0" stroke="rgba(255,255,255,0.3)" stroke-width="0.04"/>
       <line x1="0" y1="-1.3" x2="0" y2="1.3" stroke="rgba(255,255,255,0.3)" stroke-width="0.04"/>
@@ -51,151 +51,199 @@ function buildPool(base) {
   ];
 }
 
-// ─── SPAWN ZONES ─────────────────────────────────────────────
-// Zones are inset so figures (up to 260px wide, ~300px tall)
-// never go outside the hero frame. left is between 15%–80%,
-// top is between 10%–75% so edges stay inside.
-const ZONES = [
-  { top: '15%', left: '15%' },
-  { top: '15%', left: '75%' },
-  { top: '50%', left: '12%' },
-  { top: '55%', left: '72%' },
-  { top: '12%', left: '44%' },
-  { top: '28%', left: '62%' },
-  { top: '65%', left: '28%' },
-  { top: '35%', left: '78%' },
-  { top: '70%', left: '58%' },
-];
+// ─── RANDOMNESS — tweak these freely ─────────────────────────
+// Each pair is [smallest, largest]. A new value is picked every time.
+const ON_SCREEN = [3, 6];         // how many at once
+const STAY_MS   = [1000, 4500];   // how long each one stays fully visible
+const GAP_MS    = [300, 1500];    // pause before the next one
+const FADE_MS   = [1400, 2600];   // how long a fade in or out takes
+const OPACITY   = [0.13, 0.31];   // how visible each one is
+const SIZE      = [0.75, 1.25];   // 1 = the base sizes below
 
-// ─── TIMING — tweak these freely ─────────────────────────────
-const MAX_ACTIVE  = 5;      // max ghosts on screen at once
-const MIN_STAY_MS = 2500;   // faster: was 4000
-const MAX_STAY_MS = 5500;   // faster: was 9000
-const MIN_GAP_MS  = 800;    // faster: was 1200
-const MAX_GAP_MS  = 2000;   // faster: was 3500
-const FADE_MS     = 1800;   // must match CSS transition duration
+// ─── BASE SIZES ──────────────────────────────────────────────
+const FORMULA_REM  = 2.3;
+const FIGURE_PX    = 313;
+const SVG_SCALE    = 1.9;
+const PHONE_SCALE  = 0.6;         // everything is this much smaller on phones
+const TITLE_MARGIN = 20;          // px kept clear around the title and button
 
-// ─── FORMULA SIZE — change this one value to scale all formulas
-const FORMULA_FONT_SIZE = '2.3rem';  // bigger: was effectively ~1rem
-const FIGURE_WIDTH      = '313px';  // ← add this
-const SVG_SCALE         = 1.9;      // ← add this
+const between    = ([min, max]) => min + Math.random() * (max - min);
+const betweenInt = ([min, max]) => Math.floor(between([min, max + 1]));
 
-
-
-function useGhostLayer(layerRef, pool) {
-  useEffect(() => {
-    const layer = layerRef.current;
-    if (!layer) return;
-
-    const usedZones   = new Set();
-    const usedItems   = new Set();
-    const activeSlots = [];
-    let stopped = false;
-
-    function buildEl(item) {
-      const el = document.createElement('div');
-      el.className = styles.ghost;
-
-      if (item.type === 'figure') {
-  el.classList.add(styles.ghostFigure);
-  const img = document.createElement('img');
-  img.src   = item.src;
-  img.alt   = item.label;
-  img.style.width   = '100%';
-  img.style.display = 'block';
-  el.style.width = FIGURE_WIDTH;   // ← add this line
-  el.appendChild(img);
-
-      } else if (item.type === 'formula') {
-        el.classList.add(styles.ghostFormula);
-        el.style.fontSize = FORMULA_FONT_SIZE;
-        el.innerHTML = item.html;
-
-      } else if (item.type === 'svg') {
-  el.classList.add(styles.ghostSvg);
-  el.innerHTML = item.svg;
-  const svg = el.querySelector('svg');       // ← add from here
-  if (svg) {
-    const w = parseFloat(svg.getAttribute('width')  || 100);
-    const h = parseFloat(svg.getAttribute('height') || 100);
-    svg.setAttribute('width',  String(w * SVG_SCALE));
-    svg.setAttribute('height', String(h * SVG_SCALE));
-  }                                          // ← to here
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
 
-      return el;
+const overlaps = (a, b) =>
+  a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+function buildEl(item) {
+  const el = document.createElement('div');
+  el.className = styles.ghost;
+  if (item.type === 'figure') {
+    el.classList.add(styles.ghostFigure);
+    const img = document.createElement('img');
+    img.src = item.src;
+    img.alt = item.label;
+    img.style.width = '100%';
+    img.style.display = 'block';
+    el.appendChild(img);
+  } else {
+    el.classList.add(item.type === 'formula' ? styles.ghostFormula : styles.ghostSvg);
+    el.innerHTML = item.html ?? item.svg;
+  }
+  return el;
+}
+
+function setSize(el, item, size) {
+  if (item.type === 'figure') {
+    el.style.width = `${FIGURE_PX * size}px`;
+  } else if (item.type === 'formula') {
+    el.style.fontSize = `${FORMULA_REM * size}rem`;
+  } else {
+    const svg = el.querySelector('svg');
+    const { width, height } = svg.viewBox.baseVal;
+    const w = item.width * SVG_SCALE * size;
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', (w * height) / width);
+  }
+}
+
+// The space taken by the title, tagline and button, so nothing covers them.
+function titleBoxes(title, layer) {
+  const origin = layer.getBoundingClientRect();
+  return [...title.querySelectorAll('h1, p, a')].map((node) => {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const r = (node.tagName === 'A' ? node : range).getBoundingClientRect();
+    return {
+      x: r.left - origin.left - TITLE_MARGIN,
+      y: r.top - origin.top - TITLE_MARGIN,
+      w: r.width + 2 * TITLE_MARGIN,
+      h: r.height + 2 * TITLE_MARGIN,
+    };
+  });
+}
+
+function useGhostLayer(layerRef, titleRef, baseUrl) {
+  useEffect(() => {
+    const layer = layerRef.current;
+    const title = titleRef.current;
+    if (!layer || !title) return undefined;
+
+    const pool   = buildPool(baseUrl);
+    const active = new Map();   // item on screen -> the box it takes up
+    const timers = new Set();
+    let deck = [];
+    let stopped = false;
+
+    function later(fn, ms) {
+      const id = setTimeout(() => { timers.delete(id); fn(); }, ms);
+      timers.add(id);
     }
 
-    function spawnGhost() {
-      if (stopped) return;
-      if (activeSlots.length >= MAX_ACTIVE) return;
+    // Like dealing cards: everything appears once, in random order, before
+    // the deck is shuffled again. Skips anything still on screen.
+    function draw() {
+      if (!deck.length) deck = shuffle(pool);
+      const i = deck.findIndex((item) => !active.has(item));
+      return deck.splice(Math.max(i, 0), 1)[0];
+    }
 
-      const availableZones = ZONES.map((_, i) => i).filter(i => !usedZones.has(i));
-      if (!availableZones.length) return;
+    // Any free point on the page. If it is too crowded, try a smaller size.
+    function findSpot(el, item, size) {
+      const W = layer.clientWidth;
+      const H = layer.clientHeight;
+      const taken = [...titleBoxes(title, layer), ...active.values()].filter(Boolean);
+      for (const shrink of [1, 0.8, 0.6]) {
+        setSize(el, item, size * shrink);
+        const w = el.offsetWidth;
+        const h = el.offsetHeight;
+        if (w > W || h > H) continue;
+        for (let i = 0; i < 60; i++) {
+          const box = { x: Math.random() * (W - w), y: Math.random() * (H - h), w, h };
+          if (!taken.some((other) => overlaps(box, other))) return box;
+        }
+      }
+      return null;
+    }
 
-      const availableItems = pool.map((_, i) => i).filter(i => !usedItems.has(i));
-      if (!availableItems.length) return;
-
-      const zoneIdx = availableZones[Math.floor(Math.random() * availableZones.length)];
-      const itemIdx = availableItems[Math.floor(Math.random() * availableItems.length)];
-      const zone    = ZONES[zoneIdx];
-      const item    = pool[itemIdx];
-
+    async function spawn() {
+      if (active.size >= betweenInt(ON_SCREEN)) return;
+      const item = draw();
       const el = buildEl(item);
-      el.style.top       = zone.top;
-      el.style.left      = zone.left;
-      el.style.transform = 'translate(-50%, -50%) scale(0.94)';
+      active.set(item, null);
       layer.appendChild(el);
 
-      usedZones.add(zoneIdx);
-      usedItems.add(itemIdx);
-      activeSlots.push({ el, zoneIdx, itemIdx });
+      // Wait for the picture or math fonts, so the real size is known.
+      try {
+        await (item.type === 'figure' ? el.firstChild.decode() : document.fonts.ready);
+      } catch {
+        el.remove();
+        active.delete(item);
+        return;
+      }
+      if (stopped) return;
 
-      requestAnimationFrame(() => {
-        el.style.opacity   = (0.13 + Math.random() * 0.18).toFixed(2);
-        el.style.transform = 'translate(-50%, -50%) scale(1)';
-      });
+      const size = between(SIZE) * (layer.clientWidth <= 768 ? PHONE_SCALE : 1);
+      const box = findSpot(el, item, size);
+      if (!box) {
+        el.remove();
+        active.delete(item);
+        deck.push(item);   // no room now: it keeps its turn for later
+        return;
+      }
+      active.set(item, box);
 
-      const stayMs = MIN_STAY_MS + Math.random() * (MAX_STAY_MS - MIN_STAY_MS);
-      setTimeout(() => {
-        el.style.opacity   = '0';
-        el.style.transform = 'translate(-50%, -50%) scale(1.05)';
-        setTimeout(() => {
+      const fade = between(FADE_MS);
+      el.style.left = `${box.x}px`;
+      el.style.top = `${box.y}px`;
+      el.style.transform = 'scale(0.94)';
+      el.style.transitionDuration = `${fade}ms, 5s`;
+      el.getBoundingClientRect();   // apply the start state before fading in
+      el.style.opacity = between(OPACITY).toFixed(2);
+      el.style.transform = 'scale(1)';
+
+      later(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'scale(1.05)';
+        later(() => {
           el.remove();
-          usedZones.delete(zoneIdx);
-          usedItems.delete(itemIdx);
-          const i = activeSlots.findIndex(s => s.el === el);
-          if (i !== -1) activeSlots.splice(i, 1);
-        }, FADE_MS + 100);
-      }, stayMs);
+          active.delete(item);
+        }, fade + 100);
+      }, fade + between(STAY_MS));
     }
 
     function tick() {
-      if (stopped) return;
-      spawnGhost();
-      const gap = MIN_GAP_MS + Math.random() * (MAX_GAP_MS - MIN_GAP_MS);
-      setTimeout(tick, gap);
+      spawn();
+      later(tick, between(GAP_MS));
     }
+    tick();
 
-    setTimeout(() => tick(), 200);
-    setTimeout(() => tick(), 1000);
-    setTimeout(() => tick(), 1800);
-
-    return () => { stopped = true; };
-  }, []);
+    return () => {
+      stopped = true;
+      timers.forEach(clearTimeout);
+      layer.replaceChildren();
+    };
+  }, [baseUrl]);
 }
 
 function HomepageHeader() {
   const { siteConfig } = useDocusaurusContext();
   const baseUrl  = useBaseUrl('/');
   const layerRef = useRef(null);
-  const pool     = buildPool(baseUrl);
-  useGhostLayer(layerRef, pool);
+  const titleRef = useRef(null);
+  useGhostLayer(layerRef, titleRef, baseUrl);
 
   return (
     <header className={clsx('hero hero--primary', styles.heroBanner)}>
       <div ref={layerRef} className={styles.ghostLayer} />
-      <div className="container">
+      <div ref={titleRef} className="container">
         <Heading as="h1" className="hero__title">{siteConfig.title}</Heading>
         <p className="hero__subtitle">{siteConfig.tagline}</p>
         <div className={styles.buttons}>

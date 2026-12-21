@@ -86,19 +86,3 @@
   color: rgba(255, 255, 255, 0.88);
   filter: contrast(140%);
 }
-
-/* ── PHONES: keep the background figures small enough to leave the title clear ── */
-@media screen and (max-width: 768px) {
-  .ghostFigure {
-    max-width: 48vw;
-  }
-
-  .ghostFormula {
-    font-size: 1.2rem !important;
-  }
-
-  .ghostSvg svg {
-    max-width: 45vw;
-    height: auto;
-  }
-}
