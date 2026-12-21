@@ -84,6 +84,7 @@ const config = {
   ],
 ],
   plugins: [
+    './src/plugins/navTree.js', // data for the phone menu
     [
       require.resolve("@easyops-cn/docusaurus-search-local"),
       {
