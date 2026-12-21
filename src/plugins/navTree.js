@@ -7,8 +7,9 @@ import fs from 'fs';
 import path from 'path';
 import katex from 'katex';
 
-// Headings that most lectures share, so they don't help anyone find one.
-// The smaller headings below them are shown instead.
+// Big headings (##) to leave out of the menu, in lower case. Many lectures have
+// these, so they don't help anyone find one. The smaller headings (###) below them
+// are shown instead. After adding one here, restart `npm run start`.
 const SHARED_HEADINGS = [
   'overview',
   'lecture overview',

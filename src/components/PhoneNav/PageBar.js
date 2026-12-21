@@ -1,15 +1,31 @@
 // The bar at the bottom of every notes page on a phone, plus the list of this
 // page's sections that slides in from the right.
 import React, {useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
 import clsx from 'clsx';
 import Link from '@docusaurus/Link';
+import useIsBrowser from '@docusaurus/useIsBrowser';
 import {useDoc} from '@docusaurus/plugin-content-docs/client';
 import {useThemeConfig, useWindowSize} from '@docusaurus/theme-common';
 import {useHistoryPopHandler, useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
 import IconClose from '@theme/Icon/Close';
 import Drawer, {centerCurrent} from './Drawer';
 import {LeftIcon, MenuIcon, RightIcon, SectionsIcon} from './icons';
+import useEdgeFade from './useEdgeFade';
 import styles from './styles.module.css';
+
+// The bar is kept outside the page, because it has to stay at the bottom of the
+// screen while the page slides sideways. One place for it, shared by all pages.
+let dock = null;
+function getDock() {
+  if (!dock) {
+    dock = document.createElement('div');
+    dock.id = 'page-bar'; // slides along with the page, see Drawer.js
+    dock.className = styles.dock;
+    document.body.append(dock);
+  }
+  return dock;
+}
 
 // The previous or next page, named so it's clear where the arrow leads.
 function Step({to, name, children}) {
@@ -40,10 +56,9 @@ function sectionInView(sections) {
   return reached[reached.length - 1];
 }
 
-function Sections({title, sections}) {
+function Sections({title, sections, onPhone}) {
   const [open, setOpen] = useState(false);
   const list = useRef(null);
-  const onPhone = useWindowSize() === 'mobile';
   const close = () => setOpen(false);
 
   function markCurrent() {
@@ -111,6 +126,9 @@ export default function PageBar() {
   const {metadata, frontMatter, toc} = useDoc();
   const {tableOfContents} = useThemeConfig();
   const menu = useNavbarMobileSidebar();
+  const isBrowser = useIsBrowser();
+  const onPhone = useWindowSize() === 'mobile';
+  useEdgeFade(onPhone && metadata.id);
 
   const min = frontMatter.toc_min_heading_level ?? tableOfContents.minHeadingLevel;
   const max = frontMatter.toc_max_heading_level ?? tableOfContents.maxHeadingLevel;
@@ -118,7 +136,7 @@ export default function PageBar() {
     ? []
     : toc.filter(({level}) => level >= min && level <= max);
 
-  return (
+  const bar = (
     <nav className={styles.bar} aria-label="This page">
       <button
         type="button"
@@ -135,7 +153,13 @@ export default function PageBar() {
       <Step to={metadata.next} name="Next">
         <RightIcon />
       </Step>
-      <Sections key={metadata.id} title={metadata.title} sections={sections} />
+      <Sections
+        key={metadata.id}
+        title={metadata.title}
+        sections={sections}
+        onPhone={onPhone}
+      />
     </nav>
   );
+  return isBrowser ? createPortal(bar, getDock()) : bar;
 }

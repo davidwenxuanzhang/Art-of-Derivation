@@ -144,11 +144,17 @@ html[data-theme='dark'] .formulaFigure {
    ========================================================= */
 
 @media (max-width: 996px) {
-  /* Wide equations scroll inside their own box, not the whole page. */
-  .katex-display {
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding: 0.3rem 0;
+  /* Wide equations scroll inside their own box, not the whole page. That box is
+     inline because Safari puts the number or bullet of a list inside a box that
+     isn't, where it can't be seen. It reaches into the empty space above and
+     below the equation, which makes it easier to grab with a finger. */
+  .katex-display > .katex {
+    position: relative;
+    display: inline-grid;
+    max-width: 100%;
+    overflow: auto hidden;
+    margin-block: -0.7rem;
+    padding-block: 1rem;
   }
 
   .katex-display > .katex > .katex-html {
@@ -164,27 +170,53 @@ html[data-theme='dark'] .formulaFigure {
   }
 }
 
-/* Fade the edge of an equation that has more to scroll to. Equations that
-   fit get no fade, and browsers without this feature simply skip it. */
-@property --math-fade {
+/* Fade an equation or table on the sides where it carries on off screen. One
+   that fits gets no fade. PhoneNav/useEdgeFade.js marks the sides. */
+@property --fade-left {
   syntax: '<length>';
   inherits: false;
   initial-value: 0px;
 }
 
-@keyframes math-fade {
-  0%, 85% { --math-fade: 2.5rem; }
-  100% { --math-fade: 0px; }
+@property --fade-right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
 }
 
-@supports (animation-timeline: scroll(self inline)) {
-  @media (max-width: 996px) {
-    .katex-display {
-      -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--math-fade));
-      mask-image: linear-gradient(to left, transparent, #000 var(--math-fade));
-      animation: math-fade linear both;
-      animation-timeline: scroll(self inline);
-    }
+@media (max-width: 996px) {
+  [data-more-left],
+  [data-more-right] {
+    --mask: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-left, 0px),
+      #000 calc(100% - var(--fade-right, 0px)),
+      transparent
+    );
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+    /* In a variable, or the build drops it: it only knows ordinary properties */
+    --appear: --fade-left 200ms, --fade-right 200ms;
+    transition: var(--appear);
+  }
+
+  [data-more-left] {
+    --fade-left: 2.5rem;
+  }
+
+  [data-more-right] {
+    --fade-right: 2.5rem;
+  }
+
+  /* At either end, only let the browser scroll the way that is left. With a touch
+     screen, desktop Chrome takes a swipe the other way for its own "Back". */
+  [data-more-right]:not([data-more-left]) {
+    touch-action: pan-right pan-y pinch-zoom;
+  }
+
+  [data-more-left]:not([data-more-right]) {
+    touch-action: pan-left pan-y pinch-zoom;
   }
 }
 
