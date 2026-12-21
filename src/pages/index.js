@@ -16,14 +16,14 @@ function k(tex) {
 // ─── GHOST POOL ──────────────────────────────────────────────
 function buildPool(base) {
   return [
-    { type: 'figure', src: `${base}img/Newton.png`,          label: 'Newton' },
-    { type: 'figure', src: `${base}img/Euler.png`,           label: 'Euler' },
-    { type: 'figure', src: `${base}img/Gauss.png`,           label: 'Gauss' },
-    { type: 'figure', src: `${base}img/Reimann.png`,         label: 'Riemann' },
-    { type: 'figure', src: `${base}img/Jacob_Bernoulli.png`, label: 'Bernoulli' },
-    { type: 'figure', src: `${base}img/Weierstrass.png`,     label: 'Weierstrass' },
-    { type: 'figure', src: `${base}img/Leibniz.png`,         label: 'Leibniz' },
-    { type: 'figure', src: `${base}img/Lagrange.png`,        label: 'Lagrange' },
+    { type: 'figure', src: `${base}img/Newton.webp`,          label: 'Newton' },
+    { type: 'figure', src: `${base}img/Euler.webp`,           label: 'Euler' },
+    { type: 'figure', src: `${base}img/Gauss.webp`,           label: 'Gauss' },
+    { type: 'figure', src: `${base}img/Reimann.webp`,         label: 'Riemann' },
+    { type: 'figure', src: `${base}img/Jacob_Bernoulli.webp`, label: 'Bernoulli' },
+    { type: 'figure', src: `${base}img/Weierstrass.webp`,     label: 'Weierstrass' },
+    { type: 'figure', src: `${base}img/Leibniz.webp`,         label: 'Leibniz' },
+    { type: 'figure', src: `${base}img/Lagrange.webp`,        label: 'Lagrange' },
 
     { type: 'formula', html: k(String.raw`e^{i\pi} + 1 = 0`) },
     { type: 'formula', html: k(String.raw`\int_{-\infty}^{\infty} e^{-x^2}\ \mathrm{d}x = \sqrt{\pi}`) },
