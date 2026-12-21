@@ -15,8 +15,36 @@ const CARRY = 150; // ms: a quick swipe counts as if it went on for this long
 const SPRING = 0.02; // how firmly things settle, per ms
 const FRAME = 1000 / 60;
 
-// Equations and tables scroll sideways inside their own box when they are wide.
-export const WIDE = '.katex-display > .katex, .theme-doc-markdown table';
+// What scrolls sideways inside a box of its own when it is wide: equations, tables, and
+// formulas in a sentence. BOXES has everything else as well, see useEdgeFade.js
+export const WIDE = '.equation-box, .theme-doc-markdown table, .katex[data-wide]';
+export const BOXES = `${WIDE}, [data-wide]`;
+
+// Is there anything to see past this edge? Equations often end in some empty space, after
+// an index or a \quad for example, and nobody needs to scroll there.
+const EMPTY = '.nulldelimiter, .arraycolsep, .katex-mathml, [style*="transparent"]';
+function reaches(parent, edge) {
+  return [...parent.childNodes].some((part) => {
+    if (part.nodeType === Node.TEXT_NODE) {
+      if (!/[^\s\u200b]/.test(part.data)) return false;
+      const letters = document.createRange();
+      letters.selectNodeContents(part);
+      return letters.getBoundingClientRect().right > edge;
+    }
+    if (part.nodeType !== Node.ELEMENT_NODE || part.matches(EMPTY)) return false;
+    if (part.firstChild && !part.matches(`svg, td, th, ${BOXES}`)) return reaches(part, edge);
+    // KaTeX draws root signs and the like far too long, and then cuts them off
+    const seen = part.matches('.katex svg') ? parent : part;
+    const {width, height, right} = seen.getBoundingClientRect();
+    return width > 0 && height > 0 && right > edge;
+  });
+}
+
+// Does a box carry on out of sight, on the left or on the right?
+export const moreLeft = (box) => box.scrollLeft > 1;
+export const moreRight = (box) =>
+  box.scrollWidth - box.clientWidth - box.scrollLeft >= 1 &&
+  reaches(box, box.getBoundingClientRect().right + 1);
 
 export const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
@@ -119,12 +147,12 @@ function stretch(box) {
   };
 }
 
-const canScroll = (box) => box.scrollWidth > box.clientWidth + 1;
+const canScroll = (box) => moreLeft(box) || moreRight(box);
 
 // Is there anything around the finger that scrolls sideways by itself?
 function scrollsSideways(element) {
   for (let el = element; el && el !== document.body; el = el.parentElement) {
-    if (canScroll(el) && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+    if (/auto|scroll/.test(getComputedStyle(el).overflowX) && canScroll(el)) return true;
   }
   return false;
 }

@@ -7,55 +7,88 @@ import fs from 'fs';
 import path from 'path';
 import katex from 'katex';
 
-// Big headings (##) to leave out of the menu, in lower case. Many lectures have
-// these, so they don't help anyone find one. The smaller headings (###) below them
-// are shown instead. After adding one here, restart `npm run start`.
-const SHARED_HEADINGS = [
-  'overview',
-  'lecture overview',
-  'lecture',
-  'continue lecture',
-  'recitation',
-  'review',
-  'recap',
-];
+// Everyday words, which don't say what a heading is about. A heading made of nothing
+// else, such as "Last Time", "Recap of Last Week" or "Practice Question 2", is left out
+// of the menu, and the smaller headings (###) below it are shown instead. One word about
+// the subject is enough to stay: "Proof" is left out, "Direct Proof" isn't.
+//
+// To choose yourself what the menu says about a lecture, add a line like this at the
+// top of its file, below the title:   topics: Vectors, Dot Product
+const EVERYDAY_WORDS = new Set(
+  `
+  lecture class classes course recitation session chapter section part unit topic
+  semester week day time today yesterday tomorrow last previous previously next
+  earlier later before after now again first second third final new old
+
+  overview outline summary introduction intro preview goal plan agenda aim objective
+  motivation background content announcement reminder review recap recall revisit
+  continue continued continuing continuation start begin beginning end conclusion
+  takeaway warm wrap up follow left off leftover rest bonus extra misc miscellaneous
+
+  practice exercise problem question q answer solution example application homework hw
+  definition terminology terminologies notation property properties proof lemma
+  theorem corollary remark note comment idea fact case step detail
+
+  a an the this that these those it its i we us our you your my some any all few more
+  of in on at to for from with without by about behind into and or but as so if then
+  is are was were be been do does did done have has had can could will would should
+  let what where when why how which who want need know learn see look go cover covered
+  discuss discussed talk understand remember main basic key important useful
+  thing other additional quick short brief side
+  `
+    .trim()
+    .split(/\s+/),
+);
+
+// 'The [*direct*](url) proof' -> 'The direct proof'
+const withoutMarkdown = (text) =>
+  text
+    .replace(/\{\/\*.*?\*\/\}|<[^>]+>/g, '') // comments and tags
+    .replace(/!?\[(.*?)\]\(.*?\)/g, '$1') // links and pictures
+    .replace(/\\([^\w\s])|[*`]|~~|(?<!\w)_|_(?!\w)/g, '$1'); // bold and so on, but not \*
+
+const saysNothing = (heading) =>
+  (withoutMarkdown(heading).toLowerCase().match(/\p{L}+(?:['’]\p{L}+)?/gu) ?? [])
+    .map((word) => word.replace(/['’]s$/, ''))
+    .every((word) => EVERYDAY_WORDS.has(word) || EVERYDAY_WORDS.has(word.replace(/s$/, '')));
 
 const trimSlash = (url) => url.replace(/\/+$/, '');
 
 const escapeHtml = (text) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// 'Arithmetic Modulo $m$ {#modulo}' -> HTML with the math typeset
+// 'Arithmetic Modulo $m$' -> HTML with the math typeset
 function headingToHtml(heading) {
   return heading
-    .replace(/\s*\{#[^}]*\}\s*$/, '')
-    .split(/(\$[^$]+\$)/)
+    .split(/((?<!\\)\$[^$]+\$)/)
     .map((part) =>
       /^\$.+\$$/.test(part)
         ? katex.renderToString(part.slice(1, -1), {throwOnError: false, output: 'html'})
-        : escapeHtml(part.replace(/<[^>]+>/g, '').replace(/[*_`]/g, '')),
+        : escapeHtml(withoutMarkdown(part)),
     )
     .join('')
     .trim();
 }
 
-function topicsOf(text) {
-  const topics = [];
+// The big headings (##) that say something, and the smaller ones below those that don't
+function headingsOf(text) {
+  const headings = [];
   let inCode = false;
-  let shared = false;
+  let lookBelow = true;
   for (const line of text.split(/\r?\n/)) {
     if (/^\s*(```|~~~)/.test(line)) inCode = !inCode;
-    const heading = !inCode && line.match(/^(##|###)\s+(.+)$/);
-    if (!heading) continue;
-    const topic = headingToHtml(heading[2]);
-    if (heading[1] === '##') {
-      shared = SHARED_HEADINGS.includes(topic.toLowerCase());
-      if (!shared) topics.push(topic);
-    } else if (shared) {
-      topics.push(topic);
-    }
+    const [, level, heading] = (!inCode && line.match(/^(##|###)\s+(.*?)(?:\s*\{#.*\})?\s*$/)) || [];
+    if (level === '##') lookBelow = saysNothing(heading);
+    if (heading && !saysNothing(heading) && (level === '##' || lookBelow)) headings.push(heading);
   }
-  return topics;
+  return headings;
+}
+
+function topicsOf(doc, text) {
+  const {topics} = doc.frontMatter;
+  // Separated by commas, except for those inside math: 'Graph of $f(x,y)$, Limits'
+  const chosen = topics && String(topics).match(/(?:\$[^$]*\$|[^,])+/g);
+  return (chosen || headingsOf(text)).map(headingToHtml).filter(Boolean);
 }
 
 // '9/24/2026 - Lecture 4' says more than its label '9/24/2026': keep 'Lecture 4'
@@ -89,7 +122,7 @@ export default function navTree({siteDir, siteConfig}) {
           note,
           href: doc.permalink,
           empty: !text.trim() || undefined, // only a title so far: nothing to open
-          topics: note ? undefined : topicsOf(text),
+          topics: note ? undefined : topicsOf(doc, text),
           items,
         };
       }
@@ -109,7 +142,7 @@ export default function navTree({siteDir, siteConfig}) {
           note: noteFrom(doc.title, label),
           href: doc.permalink,
           // Names explain themselves. Dates don't, so list what they cover.
-          topics: /\p{L}/u.test(label) ? undefined : topicsOf(read(doc)),
+          topics: /\p{L}/u.test(label) ? undefined : topicsOf(doc, read(doc)),
         };
       }
 

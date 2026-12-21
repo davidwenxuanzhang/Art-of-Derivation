@@ -128,7 +128,8 @@
   margin: 0;
   padding: 0.5rem 0 calc(1rem + env(safe-area-inset-bottom));
   list-style: none;
-  overflow: hidden auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   overscroll-behavior: contain;
   outline: none;
 }
@@ -203,14 +204,41 @@
   font-weight: var(--ifm-font-weight-normal);
 }
 
+/* Every topic in one piece, with a dot between two on the same line. The first dot of
+   each line is out of sight on the left. */
 .topics {
-  display: -webkit-box;
-  overflow: hidden;
-  margin-top: 0.1rem;
+  display: block;
+  margin: 0.1rem 0 0 -0.7em;
   color: var(--ifm-color-emphasis-700);
   font-size: 0.85rem;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  clip-path: inset(0 0 0 0.7em);
+}
+
+.topics > span {
+  position: relative;
+  display: inline-block;
+  padding-left: 0.7em;
+}
+
+.topics > span::before {
+  content: '·';
+  position: absolute;
+  left: 0.1em;
+}
+
+/* A formula can't go on in the next line. One that is too long fades out in the margin,
+   where no other text ever gets. */
+.sections .row > span,
+.topics {
+  --margin: 1rem;
+  min-width: 0;
+  margin-right: calc(-1 * var(--margin));
+  padding-right: var(--margin);
+  mask-image: linear-gradient(to left, transparent, #000 var(--margin));
+}
+
+.list .topics {
+  --margin: 0.75rem;
 }
 
 .sections .row {
@@ -345,7 +373,7 @@
     transition: translate 220ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  :global(.navbar[data-away]) {
+  :global(.navbar[data-away]:not(:focus-within)) {
     translate: 0 calc(-100% - 2px);
   }
 
@@ -367,44 +395,84 @@
 
 /* ── Search ──────────────────────────────────────────────── */
 
-@media (max-width: 576px) {
-  /* Searching takes over the top bar, instead of covering half of the title */
-  :global(.navbar__search-input) {
-    transition: width 220ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  :global(.navbar__search-input:focus) {
-    /* everything beside the menu button */
-    width: calc(100vw - 2 * var(--ifm-navbar-padding-horizontal) - 38px);
-  }
-
-  :global(.navbar__brand) {
-    transition: opacity 120ms;
-  }
-
-  :global(.navbar:has(.navbar__search-input:focus) .navbar__brand) {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  /* The results are as wide as the screen allows */
-  :global(.navbar__search) {
-    --search-local-modal-width-sm: 100vw;
-  }
-}
-
 @media (max-width: 996px) {
+  /* Beside the title, not on top of it. A title that is too long ends in "…" */
+  :global(.navbar [class*='navbarSearchContainer']) {
+    position: static;
+  }
+
   /* A light magnifier in dark mode, where it's black on dark grey otherwise */
-  :global([data-theme='dark'] .navbar__search-input) {
+  :global([data-theme='dark'] .navbar__items) {
     --ifm-navbar-search-input-icon: url('data:image/svg+xml;utf8,<svg fill="%23e3e3e3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M6.03 10.2a4.17 4.17 0 1 1 4.17-4.17 4.16 4.16 0 0 1-4.17 4.17Zm9.69 4.22L10.9 9.6a5.88 5.88 0 0 0 1.16-3.57A6 6 0 1 0 9.6 10.9l4.82 4.82a.9.9 0 0 0 1.3 0 .9.9 0 0 0 0-1.3Z"/></svg>');
   }
 }
 
+@media (max-width: 576px) {
+  /* Searching opens a field right below the top bar. The bar itself stays as it is,
+     so nothing ever covers the logo and the title. */
+  :global(.navbar__search:focus-within) {
+    position: absolute;
+    top: 100%;
+    right: var(--ifm-navbar-padding-horizontal);
+    left: var(--ifm-navbar-padding-horizontal);
+    isolation: isolate;
+    margin: 0.5rem 0;
+    animation: open 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  :global(.navbar__search:focus-within)::before {
+    content: '';
+    position: absolute;
+    inset: -0.5rem calc(-1 * var(--ifm-navbar-padding-horizontal));
+    z-index: -1;
+    background: var(--ifm-navbar-background-color);
+    box-shadow: var(--ifm-navbar-shadow);
+  }
+
+  :global(.navbar__search:focus-within > span),
+  :global(.navbar__search-input:focus) {
+    width: 100%;
+  }
+
+  /* The magnifier it was opened with keeps its place in the bar */
+  :global([class*='navbarSearchContainer']:focus-within)::before {
+    content: '';
+    display: block;
+    width: 2.75rem;
+    height: 2rem;
+    margin-left: 1rem;
+    border-radius: 2rem;
+    background: var(--ifm-navbar-search-input-background-color)
+      var(--ifm-navbar-search-input-icon) no-repeat 0.75rem center / 1rem 1rem;
+  }
+
+  /* The results are as wide as the field, and scroll if they don't fit below it */
+  :global(.navbar__search) {
+    --search-local-modal-width-sm: 100vw;
+  }
+
+  :global(.navbar__search [class*='dropdownMenu']) {
+    max-height: calc(100vh - var(--ifm-navbar-height) - 4.5rem);
+    max-height: calc(100dvh - var(--ifm-navbar-height) - 4.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    translate: 0 -0.75rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :global(.navbar),
-  :global(.navbar__brand),
-  :global(.navbar__search-input) {
-    transition-duration: 0s !important;
+  :global(.navbar) {
+    transition-duration: 0s;
+  }
+
+  :global(.navbar__search:focus-within) {
+    animation: none;
   }
 }
 

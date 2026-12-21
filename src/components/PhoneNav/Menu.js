@@ -59,7 +59,9 @@ function Row({item, page, inside, onOpen, onPick}) {
         <span
           className={styles.topics}
           // Built from our own headings by src/plugins/navTree.js
-          dangerouslySetInnerHTML={{__html: item.topics.join(' · ')}}
+          dangerouslySetInnerHTML={{
+            __html: item.topics.map((topic) => `<span>${topic}</span>`).join(' '),
+          }}
         />
       )}
     </span>

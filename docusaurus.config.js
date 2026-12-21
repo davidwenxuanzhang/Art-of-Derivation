@@ -8,6 +8,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import remarkTocMath from './src/remark/tocMath.js';
+import rehypeEquations from './src/rehype/equations.js';
 
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
@@ -68,7 +69,7 @@ const config = {
         editUrl:
           'https://github.com/davidwenxuanzhang/Art-of-Derivation/blob/main/',
         remarkPlugins: [remarkMath, remarkTocMath],
-        rehypePlugins: [rehypeKatex],
+        rehypePlugins: [rehypeKatex, rehypeEquations],
         showLastUpdateAuthor: true,
         showLastUpdateTime: true,
       },
@@ -205,7 +206,7 @@ const config = {
             href: 'https://github.com/davidwenxuanzhang/Art-of-Derivation',
             position: 'right',
             className: 'header-github-link',
-            'aria-label': 'GitHub repository',
+            'aria-label': 'GitHub Repository',
           },
         ],
       },

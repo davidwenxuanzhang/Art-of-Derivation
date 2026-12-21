@@ -139,34 +139,185 @@ html[data-theme='dark'] .formulaFigure {
 }
 
 
+/* src/rehype/equations.js puts every equation in a box, for the phone layout below. On
+   a desktop there is no trace of it. */
+@media (min-width: 997px) {
+  .katex-html > .equation-box,
+  .equation-box > :first-child {
+    display: contents;
+  }
+}
+
+
 /* =========================================================
    Phone and tablet layout. Desktop is not affected.
    ========================================================= */
 
 @media (max-width: 996px) {
-  /* Wide equations scroll inside their own box, not the whole page. That box is
-     inline because Safari puts the number or bullet of a list inside a box that
-     isn't, where it can't be seen. It reaches into the empty space above and
-     below the equation, which makes it easier to grab with a finger. */
-  .katex-display > .katex {
+  /* An equation is always exactly in the middle, and scrolls by itself if it is
+     wider than the screen. Its \tag, such as the square that ends a proof, is
+     always at the far right: on the same line if there is room for it there, and
+     otherwise on the next one, the way LaTeX does it. src/rehype/equations.js puts
+     the equation in a box of its own for this. */
+
+  /* Inline, because in a list Safari puts the number or bullet inside a box that
+     isn't, and there it can't be seen. */
+  .katex-display.equation > .katex {
     position: relative;
-    display: inline-grid;
-    max-width: 100%;
-    overflow: auto hidden;
-    margin-block: -0.7rem;
-    padding-block: 1rem;
-  }
-
-  .katex-display > .katex > .katex-html {
-    width: max-content;
-    min-width: 100%;
-  }
-
-  /* Keep \tag (the blacksquare) after the equation, not on top of it. */
-  .katex-display > .katex > .katex-html > .tag {
-    position: static;
     display: inline-block;
-    padding-left: 1rem;
+    width: 100%;
+    vertical-align: top;
+  }
+
+  .katex-display.equation > .katex > .katex-html {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  /* The box that scrolls. It reaches into the empty space around the equation:
+     above and below, which makes it easier to grab with a finger, and a little on
+     the right, so that a few more equations fit. */
+  .equation-box {
+    --spare: 0.5rem;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: -0.7rem calc(-1 * var(--spare)) -0.7rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .equation-box > :first-child {
+    flex: none;
+    align-self: baseline;
+    padding: 1rem var(--spare) 1rem var(--room, 0);
+  }
+
+  /* Invisible copies of the tag on both sides of the equation. If they fit, so does
+     the tag, without moving the equation. If they don't, the tag goes to the next
+     line, and they shrink to nothing. */
+  .equation-box::before,
+  .equation-box::after {
+    content: attr(data-tag);
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 0;
+    overflow: hidden;
+    font-family: KaTeX_Main, KaTeX_AMS;
+    text-indent: var(--spare);
+    visibility: hidden;
+  }
+
+  /* No width of its own, so that only the copies decide */
+  .katex-display.equation > .katex > .katex-html > .tag {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    width: 0;
+    margin-left: auto;
+    text-align: right;
+  }
+
+  .equation .tag > * {
+    flex: none;
+  }
+
+  .equation .tag > .strut {
+    display: none;
+  }
+
+  /* A new line (\\) outside of align and the like. Every line has a box of its own, and
+     the tag goes with the last one. */
+  .equation .newline {
+    flex: none;
+    width: 100%;
+  }
+
+  .newline + .equation-box {
+    margin-top: -1.3rem;
+  }
+
+  /* From align and the like, the tag is as tall as the equation, with empty lines
+     above it. The margin takes those away once it has moved to the next line. */
+  .katex-display.equation-column > .katex > .katex-html > .tag {
+    align-self: flex-end;
+    margin-top: calc(-1 * var(--above));
+    margin-bottom: 0.3rem;
+  }
+
+  /* Tags of several lines, or of one in the middle, have to stay beside their lines.
+     They share the empty space equally with the left side, which keeps the equation
+     in the middle. */
+  .katex-display.equation-by-line > .katex > .katex-html {
+    flex-wrap: nowrap;
+  }
+
+  .equation-by-line .equation-box {
+    margin-right: 0;
+  }
+
+  .equation-by-line .equation-box::before {
+    content: '';
+    width: var(--spare);
+  }
+
+  .equation-by-line .equation-box::after {
+    content: none;
+  }
+
+  .katex-display.equation-by-line > .katex > .katex-html > .tag {
+    flex: 1 0 0;
+    width: auto;
+  }
+
+  /* A tag that can be wider than the screen always gets a line of its own */
+  .katex-display.equation-remark > .katex > .katex-html > .tag {
+    display: block;
+    flex: 1 0 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* Anything else that turns out too wide for the screen, or for the colored box it's
+     in, scrolls by itself too, so that nothing is ever cut off or sticks out.
+     PhoneNav/useEdgeFade.js finds it. */
+  [data-wide] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  /* Except for two things next to each other: they go below each other */
+  [data-stacked] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    flex-wrap: wrap !important;
+  }
+
+  [data-stacked] > [style*='border-right'] {
+    border-right: 0 !important;
+  }
+
+  [data-stacked] img {
+    display: block;
+    margin-inline: auto !important;
+    transform: none !important;
+  }
+
+  /* A formula in a sentence. The position keeps its hidden accessibility text inside. */
+  .katex[data-wide] {
+    position: relative;
+    display: inline-block;
+    margin-block: -0.5rem;
+    padding-block: 0.5rem;
+    vertical-align: bottom;
+  }
+
+  /* An equation in there, or in a box without any margin, has nothing to reach into */
+  .equation-box[data-tight],
+  [data-wide] .equation-box {
+    --spare: 0rem;
   }
 }
 
@@ -225,15 +376,11 @@ html[data-theme='dark'] .formulaFigure {
     font-size: 1.1em;
   }
 
-  /* Stack side-by-side columns. Both spellings of each inline style are
-     needed: the built HTML has no space after the colon, the browser adds one. */
+  /* Stack side-by-side columns, however wide they are meant to be. Not if they are
+     repeated, or if one is as wide as its text: those are little tables and diagrams. */
   .deriv2col,
-  .theme-doc-markdown [style*='grid-template-columns:1fr 1fr'],
-  .theme-doc-markdown [style*='grid-template-columns: 1fr 1fr'],
-  .theme-doc-markdown [style*='grid-template-columns:3fr 2fr'],
-  .theme-doc-markdown [style*='grid-template-columns: 3fr 2fr'],
-  .theme-doc-markdown [style*='grid-template-columns:2fr 3fr'],
-  .theme-doc-markdown [style*='grid-template-columns: 2fr 3fr'] {
+  .theme-doc-markdown
+    [style*='grid-template-columns']:not([style*='repeat('], [style*='fr auto'], [style*='auto 1fr']) {
     grid-template-columns: minmax(0, 1fr) !important;
     margin-left: 0;
   }
