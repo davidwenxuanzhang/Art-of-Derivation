@@ -18,7 +18,7 @@ This section takes place in Fall 2026 with Professor [Federico Moretti](https://
 
 ### Textbook
 
-[Vector Calculus](https://isbnsearch.org/isbn/9780716724322) by Jerrold E. Marsden and Anthony Tromba.
+[*Vector Calculus*](https://isbnsearch.org/isbn/9780716724322) by Jerrold E. Marsden and Anthony Tromba.
 
 ### Recitation Notes
 

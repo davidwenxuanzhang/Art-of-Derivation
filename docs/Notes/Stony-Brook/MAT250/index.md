@@ -24,4 +24,4 @@ The original copies of all lecture notes may be found on [the course website](ht
 
 ### Textbook
 
-[An Introduction to Mathematical Reasoning: Numbers, Sets and Functions](https://isbnsearch.org/isbn/9780521597180) by Peter Eccles.
+[*An Introduction to Mathematical Reasoning: Numbers, Sets and Functions*](https://isbnsearch.org/isbn/9780521597180) by Peter Eccles.
