@@ -7,7 +7,7 @@
 import {themes as prismThemes} from 'prism-react-renderer';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import remarkTocMath from './src/remark/tocMath';
+import remarkTocMath from './src/remark/tocMath.js';
 
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
