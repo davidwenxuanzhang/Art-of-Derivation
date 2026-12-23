@@ -87,12 +87,7 @@ const config = {
   plugins: [
     './src/plugins/navTree.js', // data for the phone menu
     './src/plugins/oldBrowsers.js', // styles for browsers from before 2022
-    [
-      require.resolve("@easyops-cn/docusaurus-search-local"),
-      {
-        hashed: true,
-      },
-    ],
+    './src/plugins/search/index.js', // the search
   ],
 
   
